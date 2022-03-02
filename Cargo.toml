@@ -11,3 +11,6 @@ keywords = ["strings", "shell", "variables"]
 
 [dependencies]
 dirs-next = "2.0"
+
+[lib]
+name = "shellexpand"
