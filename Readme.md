@@ -26,6 +26,21 @@ which is no longer maintained.**
 
 ---
 
+### Alternatives to this crate:
+
+ * [`expanduser`](https://docs.rs/expanduser/latest/expanduser/):
+   Tilde substitution only.
+   Supports `~user` which this crate currently does not
+   (although we hope to).
+ * [`envsubst`](https://docs.rs/envsubst/latest/envsubst/):
+   Does not do offer tildeexpansion.
+   Only supports certain concrete types
+   (eg `HashMap` for variable map).
+ * [`expand_str`](https://crates.io/crates/expand_str):
+   Uses `%..%` syntax.
+   Does not offer tilde expansion.
+   Variable lookups can only be infallible.
+
 ## Usage
 
 Add a dependency in your `Cargo.toml`.
