@@ -22,7 +22,7 @@ module and [dirs-next](https://crates.io/crates/dirs-next) crate).
 ---
 
 **Note: This package is a fork of [Vladimir Matveev's library](https://crates.io/crates/shellexpand),
-which is no longer maintained.
+which is no longer maintained.**
 
 ---
 
