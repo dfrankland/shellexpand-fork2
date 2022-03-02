@@ -274,7 +274,6 @@ where
 /// # Examples
 ///
 /// ```
-/// extern crate dirs_next as dirs;
 /// use std::env;
 ///
 /// env::set_var("A", "a value");
@@ -702,8 +701,6 @@ where
 /// # Examples
 ///
 /// ```
-/// extern crate dirs_next as dirs;
-///
 /// let hds = dirs::home_dir()
 ///     .map(|p| p.display().to_string())
 ///     .unwrap_or_else(|| "~".to_owned());
