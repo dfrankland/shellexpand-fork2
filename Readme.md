@@ -44,6 +44,10 @@ and examples.
 
 ## Changelog
 
+### Version 2.1.1
+
+* Forked as `shellexpand-fork` on crates.io.
+
 ### Version 2.1.0
 
 * Switched to `dirs-next` instead of the obsolete `dirs` as the underlying dependency used to resolve the home directory
