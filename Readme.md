@@ -46,6 +46,8 @@ and examples.
 
 ### Version 2.1.1
 
+* Fix tilde expanding on Windows with Windows style (backslash) paths.
+  Addresses <https://github.com/netvl/shellexpand/pull/13>.
 * Forked as `shellexpand-fork` on crates.io.
 
 ### Version 2.1.0
