@@ -28,11 +28,14 @@ which is no longer maintained.
 
 ## Usage
 
-Just add a dependency in your `Cargo.toml`:
+Add a dependency in your `Cargo.toml`.
+
+To avoid having to write `use shellexpand_fork as shellexpand` or similar,
+rename the package on import:
 
 ```toml
 [dependencies]
-shellexpand-fork = "2.1"
+shellexpand = { version = "2.1", package = "shellexpand-fork" }o
 ```
 
 See the crate documentation (a link is present in the beginning of this readme) for more information
