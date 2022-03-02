@@ -21,8 +21,8 @@ module and [dirs-next](https://crates.io/crates/dirs-next) crate).
 
 ---
 
-**Note: because I no longer have capacity to support it, I'm now looking for a new maintainer for this library.
-Until I'm able to find one, it is unlikely to receive new updates in any reasonably timely manner.**
+**Note: This package is a fork of [Vladimir Matveev's library](https://crates.io/crates/shellexpand),
+which is no longer maintained.
 
 ---
 
@@ -32,7 +32,7 @@ Just add a dependency in your `Cargo.toml`:
 
 ```toml
 [dependencies]
-shellexpand = "2.1"
+shellexpand-fork = "2.1"
 ```
 
 See the crate documentation (a link is present in the beginning of this readme) for more information
