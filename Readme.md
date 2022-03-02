@@ -40,6 +40,8 @@ which is no longer maintained.**
    Uses `%..%` syntax.
    Does not offer tilde expansion.
    Variable lookups can only be infallible.
+ * [`tilde_expand`](https://crates.io/crates/tilde-expand):
+   Only does tilde expansion, on bytes (`[u8]`).
 
 ## Usage
 
@@ -58,6 +60,11 @@ and examples.
 
 
 ## Changelog
+
+### Version (unreleased)
+
+* List alternatives to this crate.
+* Switch back to dirs from dirs-next.
 
 ### Version 2.1.1
 
