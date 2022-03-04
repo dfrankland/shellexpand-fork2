@@ -931,7 +931,7 @@ mod env_test {
 mod full_tests {
     use std::path::{Path, PathBuf};
 
-    use super::full_with_context;
+    use super::{full_with_context, tilde_with_context};
 
     #[test]
     fn test_quirks() {
@@ -968,5 +968,30 @@ mod full_tests {
             "~whatever"
         );
         assert_eq!(full_with_context("$TILDE", hd, env).unwrap(), "~");
+    }
+
+    #[test]
+    fn test_tilde_expansion() {
+        fn home_dir() -> Option<PathBuf> {
+            Some(Path::new("/home/user").into())
+        }
+
+        assert_eq!(
+            tilde_with_context("~/some/dir", home_dir),
+            "/home/user/some/dir"
+        );
+    }
+
+    #[cfg(target_family = "windows")]
+    #[test]
+    fn test_tilde_expansion_windows() {
+        fn home_dir() -> Option<PathBuf> {
+            Some(Path::new("C:\\users\\public").into())
+        }
+
+        assert_eq!(
+            tilde_with_context("~\\some\\dir", home_dir),
+            "C:\\users\\public\\some\\dir"
+        );
     }
 }
