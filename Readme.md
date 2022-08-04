@@ -52,7 +52,7 @@ rename the package on import:
 
 ```toml
 [dependencies]
-shellexpand = { version = "2.1", package = "shellexpand-fork" }o
+shellexpand = { version = "2.1", package = "shellexpand-fork" }
 ```
 
 See the crate documentation (a link is present in the beginning of this readme) for more information
