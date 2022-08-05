@@ -895,6 +895,22 @@ mod env_test {
     }
 
     #[test]
+    fn test_unicode() {
+        fn e(s: &str) -> Result<Option<&'static str>, ()> {
+            match s {
+                "élan" => Ok(Some("ἐκθυμία")),
+                _ => Ok(None),
+            }
+        }
+
+        table! { e, unwrap,
+            "plain" => "plain",
+            "with $élan lacking" => "with ἐκθυμία lacking",
+            "with ${élan} enclosed" => "with ἐκθυμία enclosed"
+        };
+    }
+
+    #[test]
     fn test_global_env() {
         match std::env::var("PATH") {
             Ok(value) => assert_eq!(env("x/$PATH/x").unwrap(), format!("x/{}/x", value)),
