@@ -1,12 +1,12 @@
 shellexpand, a library for shell-like expansion in strings
 ==========================================================
 
-[![Build Status][actions]](https://github.com/netvl/shellexpand/actions?query=workflow%3ACI)
-[![crates.io][crates]](https://crates.io/crates/shellexpand)
-[![docs][docs]](https://docs.rs/shellexpand)
+[![Build Status][actions]](https://gitlab.com/ijackson/rust-shellexpand/-/pipelines)
+[![crates.io][crates]](https://crates.io/crates/shellexpand-fork)
+[![docs][docs]](https://docs.rs/shellexpand-fork)
 
-  [actions]: https://img.shields.io/github/workflow/status/netvl/shellexpand/CI/master?style=flat-square
-  [crates]: https://img.shields.io/crates/v/shellexpand.svg?style=flat-square
+  [actions]: https://img.shields.io/gitlab/pipeline-status/ijackson/rust-shellexpand?branch=main&style=flat-square
+  [crates]: https://img.shields.io/crates/v/shellexpand-fork.svg?style=flat-square
   [docs]: https://img.shields.io/badge/docs-latest%20release-6495ed.svg?style=flat-square
 
 [Documentation](https://docs.rs/shellexpand/)
@@ -52,7 +52,7 @@ rename the package on import:
 
 ```toml
 [dependencies]
-shellexpand = { version = "2.1", package = "shellexpand-fork" }o
+shellexpand = { version = "2.1", package = "shellexpand-fork" }
 ```
 
 See the crate documentation (a link is present in the beginning of this readme) for more information
