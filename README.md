@@ -61,10 +61,14 @@ and examples.
 
 ## Changelog
 
-### Version (unreleased)
+### Version 2.1.2
+
+Minor changes:
 
 * List alternatives to this crate.
 * Switch back to dirs from dirs-next.
+* Improve linking in docs and fix broken links and badges.
+* Apply some proposals from `cargo fix`.
 
 ### Version 2.1.1
 
