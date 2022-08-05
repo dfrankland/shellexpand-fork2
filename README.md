@@ -2,11 +2,11 @@ shellexpand, a library for shell-like expansion in strings
 ==========================================================
 
 [![Build Status][actions]](https://gitlab.com/ijackson/rust-shellexpand/-/pipelines)
-[![crates.io][crates]](https://crates.io/crates/shellexpand-fork)
-[![docs][docs]](https://docs.rs/shellexpand-fork)
+[![crates.io][crates]](https://crates.io/crates/shellexpand)
+[![docs][docs]](https://docs.rs/shellexpand)
 
   [actions]: https://img.shields.io/gitlab/pipeline-status/ijackson/rust-shellexpand?branch=main&style=flat-square
-  [crates]: https://img.shields.io/crates/v/shellexpand-fork.svg?style=flat-square
+  [crates]: https://img.shields.io/crates/v/shellexpand.svg?style=flat-square
   [docs]: https://img.shields.io/badge/docs-latest%20release-6495ed.svg?style=flat-square
 
 [Documentation](https://docs.rs/shellexpand/)
@@ -18,11 +18,6 @@ that is, to expand variables like `$A` or `${B}` into their values inside some c
 This crate provides generic functions which accept arbitrary contexts as well as default, system-based
 functions which perform expansions using the system-wide context (represented by functions from `std::env`
 module and [dirs](https://crates.io/crates/dirs) crate).
-
----
-
-**Note: This package is a fork of [Vladimir Matveev's library](https://crates.io/crates/shellexpand),
-which is no longer maintained.**
 
 ---
 
@@ -45,14 +40,11 @@ which is no longer maintained.**
 
 ## Usage
 
-Add a dependency in your `Cargo.toml`.
-
-To avoid having to write `use shellexpand_fork as shellexpand` or similar,
-rename the package on import:
+Just add a dependency in your `Cargo.toml`:
 
 ```toml
 [dependencies]
-shellexpand = { version = "2.1", package = "shellexpand-fork" }
+shellexpand = "2.1"
 ```
 
 See the crate documentation (a link is present in the beginning of this readme) for more information
@@ -65,6 +57,7 @@ and examples.
 
 Minor changes:
 
+* "Un-forked": now released as `shellexpand` on crates.io.
 * List alternatives to this crate.
 * Switch back to dirs from dirs-next.
 * Improve linking in docs and fix broken links and badges.

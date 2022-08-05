@@ -90,7 +90,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "shellexpand-fork"
+name = "shellexpand"
 version = "2.1.2"
 dependencies = [
  "dirs",

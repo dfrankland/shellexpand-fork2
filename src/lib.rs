@@ -31,10 +31,6 @@
 //! and are not, for example, substituted with an empty string:
 //!
 //! ```
-//! // # Cargo.toml
-//! // [dependencies]
-//! // shellexpand = { version = "2.1", package = "shellexpand-fork" }
-//!
 //! fn context(_: &str) -> Option<String> { None }
 //!
 //! assert_eq!(
