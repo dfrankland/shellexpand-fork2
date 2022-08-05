@@ -4,9 +4,9 @@ version = "2.1.1"
 authors = ["Vladimir Matveev <vmatveev@citrine.cc>", "Ian Jackson <iwj@torproject.org>"]
 license = "MIT/Apache-2.0"
 description = "Shell-like expansions in strings"
-repository = "https://github.com/netvl/shellexpand"
-documentation = "http://docs.rs/shellexpand/"
-readme = "Readme.md"
+repository = "https://gitlab.com/ijackson/rust-shellexpand"
+documentation = "http://docs.rs/shellexpand-fork/"
+readme = "README.md"
 keywords = ["strings", "shell", "variables"]
 
 [dependencies]
