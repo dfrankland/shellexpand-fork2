@@ -447,7 +447,8 @@ where
                 s.find('$').unwrap_or(s.len())
             }
 
-            let next_char = input_str[1..].chars().next();
+            let mut next_chars = input_str[1..].chars();
+            let next_char = next_chars.next();
             if next_char == Some('{') {
                 match input_str.find('}') {
                     Some(closing_brace_idx) => {
@@ -503,11 +504,15 @@ where
                     }
                 }
             } else if next_char.map(is_valid_var_name_char) == Some(true) {
-                // The byte offset 1 here is for the $ which is always one byte.
-                // We re-scan the valid name char, since we need to know how many bytes it was.
-                let end_idx = 1 + input_str[1..]
-                    .find(|c: char| !is_valid_var_name_char(c))
-                    .unwrap_or(input_str.len() - 1);
+                let mut end_idx;
+                loop {
+                    // Subtract the bytes length of the remainder from the length, and that's where we are
+                    end_idx = input_str.len() - next_chars.as_str().len();
+                    match next_chars.next() {
+                        Some(c) if is_valid_var_name_char(c) => {},
+                        _ => break,
+                    }
+                }
 
                 let var_name = &input_str[1..end_idx];
                 match try_lookup!(var_name, context(var_name)) {
