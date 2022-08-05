@@ -1,15 +1,12 @@
 shellexpand, a library for shell-like expansion in strings
 ==========================================================
 
-[![Build Status][actions]](https://gitlab.com/ijackson/rust-shellexpand/-/pipelines)
-[![crates.io][crates]](https://crates.io/crates/shellexpand-fork)
-[![docs][docs]](https://docs.rs/shellexpand-fork)
+---
 
-  [actions]: https://img.shields.io/gitlab/pipeline-status/ijackson/rust-shellexpand?branch=main&style=flat-square
-  [crates]: https://img.shields.io/crates/v/shellexpand-fork.svg?style=flat-square
-  [docs]: https://img.shields.io/badge/docs-latest%20release-6495ed.svg?style=flat-square
+**NOTE: THIS CRATE NAME IS RETIRED. There will no further updates beyond 2.1.2.
+Please switch to [`shellexpand`](https://crates.io/crates/shellexpand), which will continue to be developed.**
 
-[Documentation](https://docs.rs/shellexpand/)
+---
 
 shellexpand is a single dependency library which allows one to perform shell-like expansions in strings,
 that is, to expand variables like `$A` or `${B}` into their values inside some context and to expand
@@ -21,8 +18,9 @@ module and [dirs](https://crates.io/crates/dirs) crate).
 
 ---
 
-**Note: This package is a fork of [Vladimir Matveev's library](https://crates.io/crates/shellexpand),
-which is no longer maintained.**
+**Note: This package was a fork of Vladimir Matveev's library.
+This fork existed due to a hiatus in maintenance.
+Please use [`shellexpand`](https://crates.io/crates/shellexpand) instead now.**
 
 ---
 
@@ -65,6 +63,7 @@ and examples.
 
 Minor changes:
 
+* README: direct people back to `shellexpand`
 * List alternatives to this crate.
 * Switch back to dirs from dirs-next.
 * Improve linking in docs and fix broken links and badges.
