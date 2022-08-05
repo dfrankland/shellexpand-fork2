@@ -503,9 +503,11 @@ where
                     }
                 }
             } else if next_char.map(is_valid_var_name_char) == Some(true) {
-                let end_idx = 2 + input_str[2..]
+                // The byte offset 1 here is for the $ which is always one byte.
+                // We re-scan the valid name char, since we need to know how many bytes it was.
+                let end_idx = 1 + input_str[1..]
                     .find(|c: char| !is_valid_var_name_char(c))
-                    .unwrap_or(input_str.len() - 2);
+                    .unwrap_or(input_str.len() - 1);
 
                 let var_name = &input_str[1..end_idx];
                 match try_lookup!(var_name, context(var_name)) {
@@ -889,6 +891,22 @@ mod env_test {
         table! { e, error,
             "$ERR" => "ERR",
             "${ERR}" => "ERR"
+        };
+    }
+
+    #[test]
+    fn test_unicode() {
+        fn e(s: &str) -> Result<Option<&'static str>, ()> {
+            match s {
+                "élan" => Ok(Some("ἐκθυμία")),
+                _ => Ok(None),
+            }
+        }
+
+        table! { e, unwrap,
+            "plain" => "plain",
+            "with $élan lacking" => "with ἐκθυμία lacking",
+            "with ${élan} enclosed" => "with ἐκθυμία enclosed"
         };
     }
 
