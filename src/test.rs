@@ -1,9 +1,8 @@
 
 use super::*;
 
-#[cfg(test)]
 mod tilde_tests {
-    use super::{tilde, tilde_with_context};
+    use super::*;
 
     #[test]
     fn test_with_tilde_no_hd() {
@@ -40,11 +39,8 @@ mod tilde_tests {
     }
 }
 
-#[cfg(test)]
 mod env_test {
-    use std;
-
-    use super::{env, env_with_context, LookupError};
+    use super::*;
 
     macro_rules! table {
         ($env:expr, unwrap, $($source:expr => $target:expr),+) => {
@@ -224,9 +220,8 @@ mod env_test {
     }
 }
 
-#[cfg(test)]
 mod full_tests {
-    use super::{full_with_context, tilde_with_context};
+    use super::*;
 
     #[test]
     fn test_quirks() {
