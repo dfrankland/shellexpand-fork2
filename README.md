@@ -53,6 +53,12 @@ and examples.
 
 ## Changelog
 
+### Version 2.2.x - unreleased
+
+Significant changes:
+
+* Use Rust 2018, bumping MSRV to 1.31.0.
+
 ### Version 2.1.2
 
 Minor changes:
