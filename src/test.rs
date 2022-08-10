@@ -6,7 +6,7 @@ mod tilde_tests {
 
     #[test]
     fn test_with_tilde_no_hd() {
-        fn hd() -> Option<String> {
+        fn hd() -> Option<XString> {
             None
         }
 
@@ -19,7 +19,7 @@ mod tilde_tests {
 
     #[test]
     fn test_with_tilde() {
-        fn hd() -> Option<String> {
+        fn hd() -> Option<XString> {
             Some("/home/dir".into())
         }
 
@@ -225,7 +225,7 @@ mod full_tests {
 
     #[test]
     fn test_quirks() {
-        fn hd() -> Option<String> {
+        fn hd() -> Option<XString> {
             Some("$VAR".into())
         }
         fn env(s: &str) -> Result<Option<&'static str>, ()> {

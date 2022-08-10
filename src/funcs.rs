@@ -73,12 +73,12 @@ pub fn full_with_context<SI: ?Sized, CO, C, E, P, HD>(
     input: &SI,
     home_dir: HD,
     context: C,
-) -> Result<Cow<str>, LookupError<E>>
+) -> Result<Cow<Xstr>, LookupError<E>>
 where
-    SI: AsRef<str>,
-    CO: AsRef<str>,
+    SI: AsRef<Xstr>,
+    CO: AsRef<Xstr>,
     C: FnMut(&str) -> Result<Option<CO>, E>,
-    P: AsRef<str>,
+    P: AsRef<Xstr>,
     HD: FnOnce() -> Option<P>,
 {
     env_with_context(input, context).map(|r| match r {
@@ -150,12 +150,12 @@ pub fn full_with_context_no_errors<SI: ?Sized, CO, C, P, HD>(
     input: &SI,
     home_dir: HD,
     mut context: C,
-) -> Cow<str>
+) -> Cow<Xstr>
 where
-    SI: AsRef<str>,
-    CO: AsRef<str>,
+    SI: AsRef<Xstr>,
+    CO: AsRef<Xstr>,
     C: FnMut(&str) -> Option<CO>,
-    P: AsRef<str>,
+    P: AsRef<Xstr>,
     HD: FnOnce() -> Option<P>,
 {
     match full_with_context(input, home_dir, move |s| Ok::<Option<CO>, ()>(context(s))) {
@@ -205,14 +205,14 @@ where
 /// );
 /// ```
 #[inline]
-pub fn full<SI: ?Sized>(input: &SI) -> Result<Cow<str>, LookupError<VarError>>
+pub fn full<SI: ?Sized>(input: &SI) -> Result<Cow<Xstr>, LookupError<VarError>>
 where
-    SI: AsRef<str>,
+    SI: AsRef<Xstr>,
 {
     full_with_context(input, home_dir, |s| std::env::var(s).map(Some))
 }
 
-fn home_dir() -> Option<String> {
+fn home_dir() -> Option<XString> {
     let hd = dirs::home_dir()?;
 
     // If the home directory is not valid Unicode, we might not be able to substitute it.
@@ -233,7 +233,7 @@ fn home_dir() -> Option<String> {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LookupError<E> {
     /// The name of the problematic variable inside the input string.
-    pub var_name: String,
+    pub var_name: WString,
     /// The original error returned by the context function.
     pub cause: E,
 }
@@ -347,15 +347,15 @@ fn is_valid_var_name_char(c: char) -> bool {
 pub fn env_with_context<SI: ?Sized, CO, C, E>(
     input: &SI,
     mut context: C,
-) -> Result<Cow<str>, LookupError<E>>
+) -> Result<Cow<Xstr>, LookupError<E>>
 where
-    SI: AsRef<str>,
-    CO: AsRef<str>,
+    SI: AsRef<Xstr>,
+    CO: AsRef<Xstr>,
     C: FnMut(&str) -> Result<Option<CO>, E>,
 {
     let input_str = input.as_ref();
     if let Some(idx) = input_str.find('$') {
-        let mut result = String::with_capacity(input_str.len());
+        let mut result = OString::with_capacity(input_str.len());
 
         let mut input_str = input_str;
         let mut next_dollar_idx = idx;
@@ -367,7 +367,7 @@ where
                 break;
             }
 
-            fn find_dollar(s: &str) -> usize {
+            fn find_dollar(s: &Wstr) -> usize {
                 s.find('$').unwrap_or(s.len())
             }
 
@@ -503,10 +503,10 @@ where
 /// );
 /// ```
 #[inline]
-pub fn env_with_context_no_errors<SI: ?Sized, CO, C>(input: &SI, mut context: C) -> Cow<str>
+pub fn env_with_context_no_errors<SI: ?Sized, CO, C>(input: &SI, mut context: C) -> Cow<Xstr>
 where
-    SI: AsRef<str>,
-    CO: AsRef<str>,
+    SI: AsRef<Xstr>,
+    CO: AsRef<Xstr>,
     C: FnMut(&str) -> Option<CO>,
 {
     match env_with_context(input, move |s| Ok::<Option<CO>, ()>(context(s))) {
@@ -550,9 +550,9 @@ where
 /// );
 /// ```
 #[inline]
-pub fn env<SI: ?Sized>(input: &SI) -> Result<Cow<str>, LookupError<VarError>>
+pub fn env<SI: ?Sized>(input: &SI) -> Result<Cow<Xstr>, LookupError<VarError>>
 where
-    SI: AsRef<str>,
+    SI: AsRef<Xstr>,
 {
     env_with_context(input, |s| std::env::var(s).map(Some))
 }
@@ -592,10 +592,10 @@ where
 ///    "/home/user/some/dir"
 /// );
 /// ```
-pub fn tilde_with_context<SI: ?Sized, P, HD>(input: &SI, home_dir: HD) -> Cow<str>
+pub fn tilde_with_context<SI: ?Sized, P, HD>(input: &SI, home_dir: HD) -> Cow<Xstr>
 where
-    SI: AsRef<str>,
-    P: AsRef<str>,
+    SI: AsRef<Xstr>,
+    P: AsRef<Xstr>,
     HD: FnOnce() -> Option<P>,
 {
     let input_str = input.as_ref();
@@ -639,9 +639,9 @@ where
 /// );
 /// ```
 #[inline]
-pub fn tilde<SI: ?Sized>(input: &SI) -> Cow<str>
+pub fn tilde<SI: ?Sized>(input: &SI) -> Cow<Xstr>
 where
-    SI: AsRef<str>,
+    SI: AsRef<Xstr>,
 {
     tilde_with_context(input, home_dir)
 }
