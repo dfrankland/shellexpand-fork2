@@ -263,7 +263,7 @@ macro_rules! try_lookup {
             Ok(s) => s,
             Err(e) => {
                 return Err(LookupError {
-                    var_name: $name.into(),
+                    var_name: $name.to_owned(),
                     cause: e,
                 })
             }
@@ -410,7 +410,7 @@ where
                                     // return an error if we don't have a default and the variable is unset
                                     (Err(err), None) => {
                                         return Err(LookupError {
-                                            var_name: var_name.into(),
+                                            var_name: var_name.to_owned(),
                                             cause: err,
                                         });
                                     }
