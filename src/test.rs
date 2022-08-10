@@ -1,6 +1,12 @@
 
 use super::*;
 
+/// Convert a `str` to an `Xstr`, for use with expected results in test cases
+fn s(s: &str) -> &Xstr { s.as_ref() }
+
+/// Convert a `str` to a `WString`, for use with expected variable lookup errors
+fn mk_var_name(vn: &str) -> WString { s(vn).into_winput().as_wstr().to_owned() }
+
 mod tilde_tests {
     use super::*;
 
@@ -10,11 +16,11 @@ mod tilde_tests {
             None
         }
 
-        assert_eq!(tilde_with_context("whatever", hd), "whatever");
-        assert_eq!(tilde_with_context("whatever/~", hd), "whatever/~");
-        assert_eq!(tilde_with_context("~/whatever", hd), "~/whatever");
-        assert_eq!(tilde_with_context("~", hd), "~");
-        assert_eq!(tilde_with_context("~something", hd), "~something");
+        assert_eq!(tilde_with_context("whatever", hd), s("whatever"));
+        assert_eq!(tilde_with_context("whatever/~", hd), s("whatever/~"));
+        assert_eq!(tilde_with_context("~/whatever", hd), s("~/whatever"));
+        assert_eq!(tilde_with_context("~", hd), s("~"));
+        assert_eq!(tilde_with_context("~something", hd), s("~something"));
     }
 
     #[test]
@@ -23,18 +29,18 @@ mod tilde_tests {
             Some("/home/dir".into())
         }
 
-        assert_eq!(tilde_with_context("whatever/path", hd), "whatever/path");
-        assert_eq!(tilde_with_context("whatever/~/path", hd), "whatever/~/path");
-        assert_eq!(tilde_with_context("~", hd), "/home/dir");
-        assert_eq!(tilde_with_context("~/path", hd), "/home/dir/path");
-        assert_eq!(tilde_with_context("~whatever/path", hd), "~whatever/path");
+        assert_eq!(tilde_with_context("whatever/path", hd), s("whatever/path"));
+        assert_eq!(tilde_with_context("whatever/~/path", hd), s("whatever/~/path"));
+        assert_eq!(tilde_with_context("~", hd), s("/home/dir"));
+        assert_eq!(tilde_with_context("~/path", hd), s("/home/dir/path"));
+        assert_eq!(tilde_with_context("~whatever/path", hd), s("~whatever/path"));
     }
 
     #[test]
     fn test_global_tilde() {
         match dirs::home_dir() {
-            Some(hd) => assert_eq!(tilde("~/something"), format!("{}/something", hd.display())),
-            None => assert_eq!(tilde("~/something"), "~/something"),
+            Some(hd) => assert_eq!(tilde("~/something"), s(&format!("{}/something", hd.display()))),
+            None => assert_eq!(tilde("~/something"), s("~/something")),
         }
     }
 }
@@ -45,13 +51,13 @@ mod env_test {
     macro_rules! table {
         ($env:expr, unwrap, $($source:expr => $target:expr),+) => {
             $(
-                assert_eq!(env_with_context($source, $env).unwrap(), $target);
+                assert_eq!(env_with_context($source, $env).unwrap(), s($target));
             )+
         };
         ($env:expr, error, $($source:expr => $name:expr),+) => {
             $(
                 assert_eq!(env_with_context($source, $env), Err(LookupError {
-                    var_name: $name.into(),
+                    var_name: mk_var_name($name),
                     cause: ()
                 }));
             )+
@@ -195,11 +201,11 @@ mod env_test {
     #[test]
     fn test_global_env() {
         match std::env::var("PATH") {
-            Ok(value) => assert_eq!(env("x/$PATH/x").unwrap(), format!("x/{}/x", value)),
+            Ok(value) => assert_eq!(env("x/$PATH/x").unwrap(), s(&format!("x/{}/x", value))),
             Err(e) => assert_eq!(
                 env("x/$PATH/x"),
                 Err(LookupError {
-                    var_name: "PATH".into(),
+                    var_name: mk_var_name("PATH"),
                     cause: e
                 })
             ),
@@ -207,12 +213,12 @@ mod env_test {
         match std::env::var("SOMETHING_DEFINITELY_NONEXISTING") {
             Ok(value) => assert_eq!(
                 env("x/$SOMETHING_DEFINITELY_NONEXISTING/x").unwrap(),
-                format!("x/{}/x", value)
+                s(&format!("x/{}/x", value))
             ),
             Err(e) => assert_eq!(
                 env("x/$SOMETHING_DEFINITELY_NONEXISTING/x"),
                 Err(LookupError {
-                    var_name: "SOMETHING_DEFINITELY_NONEXISTING".into(),
+                    var_name: mk_var_name("SOMETHING_DEFINITELY_NONEXISTING"),
                     cause: e
                 })
             ),
@@ -240,24 +246,24 @@ mod full_tests {
         // any variable-like sequence in ~ expansion should not trigger variable expansion
         assert_eq!(
             full_with_context("~/something/$VAR", hd, env).unwrap(),
-            "$VAR/something/value"
+            s("$VAR/something/value")
         );
 
         // variable just after tilde should be substituted first and trigger regular tilde
         // expansion
-        assert_eq!(full_with_context("~$VAR", hd, env).unwrap(), "~value");
-        assert_eq!(full_with_context("~$SVAR", hd, env).unwrap(), "$VAR/value");
+        assert_eq!(full_with_context("~$VAR", hd, env).unwrap(), s("~value"));
+        assert_eq!(full_with_context("~$SVAR", hd, env).unwrap(), s("$VAR/value"));
 
         // variable expanded into a tilde in the beginning should not trigger tilde expansion
         assert_eq!(
             full_with_context("$TILDE/whatever", hd, env).unwrap(),
-            "~/whatever"
+            s("~/whatever")
         );
         assert_eq!(
             full_with_context("${TILDE}whatever", hd, env).unwrap(),
-            "~whatever"
+            s("~whatever")
         );
-        assert_eq!(full_with_context("$TILDE", hd, env).unwrap(), "~");
+        assert_eq!(full_with_context("$TILDE", hd, env).unwrap(), s("~"));
     }
 
     #[test]
@@ -268,7 +274,7 @@ mod full_tests {
 
         assert_eq!(
             tilde_with_context("~/some/dir", hd),
-            "/home/user/some/dir"
+            s("/home/user/some/dir")
         );
     }
 
