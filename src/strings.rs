@@ -21,6 +21,7 @@ impl XstrCommon for str {
 }
 
 impl<S: AsRef<str> + ?Sized> AsRefXstrCommon for S {
+    fn into_ocow(&self) -> Cow<'_, str> { self.as_ref().into() }
 }
 
 impl WstrCommon for str {
@@ -34,6 +35,7 @@ impl OStringCommon for String {
     fn push_str(&mut self, x: &str) { self.push_str(x) }
     fn push_wstr(&mut self, x: &str) { self.push_str(x) }
     fn push_xstr(&mut self, x: &str) { self.push_str(x) }
+    fn into_ocow(self) -> Cow<'static, str> { self.into() }
 }
 
 impl PathBufExt for PathBuf {

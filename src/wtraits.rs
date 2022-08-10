@@ -35,6 +35,8 @@ pub(crate) trait XstrCommon: AsRefXstrCommon where str: AsRef<Self>, PathBuf: Pa
 }
 
 pub(crate) trait AsRefXstrCommon {
+    /// Convert an unmodified input string back into the public output type
+    fn into_ocow(&self) -> Cow<'_, Xstr>;
 }
 
 pub(crate) trait PathBufExt {
@@ -62,4 +64,7 @@ pub(crate) trait OStringCommon {
 
     /// Append an `Xstr` (used for copying through variable lookup results)
     fn push_xstr(&mut self, x: &Xstr);
+
+    /// Convert an output string we have been accumulating into the public output type
+    fn into_ocow(self) -> Cow<'static, Xstr>;
 }

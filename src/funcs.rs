@@ -464,9 +464,9 @@ where
                 next_dollar_idx = find_dollar(input_str);
             };
         }
-        Ok(result.into())
+        Ok(result.into_ocow())
     } else {
-        Ok(input_str.into())
+        Ok(input.into_ocow())
     }
 }
 
@@ -612,15 +612,15 @@ where
                 result.into()
             } else {
                 // home dir is not available
-                input_str.into()
+                input.into_ocow()
             }
         } else {
             // we cannot handle `~otheruser/` paths yet
-            input_str.into()
+            input.into_ocow()
         }
     } else {
         // input doesn't start with tilde
-        input_str.into()
+        input.into_ocow()
     }
 }
 

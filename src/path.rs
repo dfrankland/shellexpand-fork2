@@ -31,6 +31,7 @@ impl XstrCommon for Path {
 }
 
 impl<P: AsRef<Path> + ?Sized> AsRefXstrCommon for P {
+    fn into_ocow(&self) -> Cow<'_, Path> { self.as_ref().into() }
 }
 
 impl WstrCommon for RawOsStr {
@@ -44,6 +45,7 @@ impl OStringCommon for OsString {
     fn push_str(&mut self, x: &str) { self.push(x) }
     fn push_wstr(&mut self, x: &RawOsStr) { self.push(x.to_os_str()) }
     fn push_xstr(&mut self, x: &Path) { self.push(x.as_os_str()) }
+    fn into_ocow(self) -> Cow<'static, Path> { PathBuf::from(self).into() }
 }
 
 impl PathBufExt for PathBuf {
