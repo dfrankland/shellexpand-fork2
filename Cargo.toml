@@ -15,4 +15,4 @@ dirs = "4.0"
 
 [lib]
 name = "shellexpand"
-path = "src/funcs.rs"
+
