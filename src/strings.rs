@@ -29,6 +29,7 @@ impl<S: AsRef<str> + ?Sized> AsRefXstrCommon for S {
 
 impl WstrCommon for str {
     fn as_str(&self) -> Option<&str> { Some(self) }
+    fn len(&self) -> usize { str::len(self) }
 
     fn display_possibly_lossy(&self, f: &mut fmt::Formatter) -> fmt::Result {
         Display::fmt(self, f)

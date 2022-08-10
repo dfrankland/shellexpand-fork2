@@ -63,6 +63,9 @@ pub(crate) trait WstrCommon: where for <'s> &'s Self: WstrRefCommon {
     /// to the caller.  (Any non-Unicode we find is therefore, by definition, an undefined variable).
     fn as_str(&self) -> Option<&str>;
 
+    /// Length, in a form suitable for slicing
+    fn len(&self) -> usize;
+
     /// Write this input string in a possibly-lossy way, for use in error messages
     fn display_possibly_lossy(&self, f: &mut fmt::Formatter) -> fmt::Result;
 }

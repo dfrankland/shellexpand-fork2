@@ -37,6 +37,7 @@ impl<P: AsRef<Path> + ?Sized> AsRefXstrCommon for P {
 
 impl WstrCommon for RawOsStr {
     fn as_str(&self) -> Option<&str> { self.to_str() }
+    fn len(&self) -> usize { self.raw_len() }
 
     fn display_possibly_lossy(&self, f: &mut fmt::Formatter) -> fmt::Result {
         f.write_str(&self.to_str_lossy())
