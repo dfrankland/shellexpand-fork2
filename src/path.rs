@@ -40,6 +40,32 @@ impl WstrCommon for RawOsStr {
 }
 
 impl<'s> WstrRefCommon for &'s RawOsStr {
+    type Chars = bstr::Chars<'s>;
+
+    /// This is quite approximate, really.
+    ///
+    /// os_str_bytes says the encoding is "compatible with" UTF-8, and that splitting on UTF-8
+    /// characters yields valid substrings.
+    ///
+    /// We assume, without justification, that the characters we care about handling correctly
+    /// in un-{} $var expansions, are represented closely enough that this works.
+    ///
+    /// On Unix-using-UTF-8 this will be true because it's all, in fact, Unicode.
+    /// On other Unix, at least ASCII will work right.
+    /// On Windows things that use surrogates will possibly go wrong?
+    /// On platforms where this is some mutant form of EBCDIC or something, this will be hopeless.
+    //
+    // This can't be in the main IStrExt trait because that would require TAIT.
+    fn chars_approx(self) -> bstr::Chars<'s> {
+        self.as_raw_bytes().chars()
+    }
+
+}
+
+impl CharsCommon for bstr::Chars<'_> {
+    fn wstr_len(&self) -> usize {
+        self.as_bytes().len()
+    }
 }
 
 impl OStringCommon for OsString {

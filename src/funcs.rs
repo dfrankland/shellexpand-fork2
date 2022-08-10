@@ -377,7 +377,7 @@ where
                 var_name.as_str().and_then(|v| context(v).transpose()).transpose()
             };
 
-            let mut next_chars = input_str[1..].chars();
+            let mut next_chars = input_str[1..].chars_approx();
             let next_char = next_chars.next();
             if next_char == Some('{') {
                 match input_str.find('}') {
@@ -437,7 +437,7 @@ where
                 let mut end_idx;
                 loop {
                     // Subtract the bytes length of the remainder from the length, and that's where we are
-                    end_idx = input_str.len() - next_chars.as_str().len();
+                    end_idx = input_str.len() - next_chars.wstr_len();
                     match next_chars.next() {
                         Some(c) if is_valid_var_name_char(c) => {},
                         _ => break,

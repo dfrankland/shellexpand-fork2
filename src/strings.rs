@@ -1,5 +1,6 @@
 
 #![allow(dead_code)]
+use std::str::Chars;
 
 #[path="wtraits.rs"]
 pub mod wtraits;
@@ -30,6 +31,20 @@ impl WstrCommon for str {
 }
 
 impl<'s> WstrRefCommon for &'s str {
+    type Chars = Chars<'s>;
+
+    /// Must be used only for the-{}-unbracketed $varname expansion variable name termination detection
+    ///
+    /// The implementation for `paths.rs` is ... limited.
+    fn chars_approx(self) -> Chars<'s> {
+        self.chars()
+    }
+}
+
+impl CharsCommon for Chars<'_> {
+    fn wstr_len(&self) -> usize {
+        self.as_str().len()
+    }
 }
 
 impl OStringCommon for String {

@@ -65,6 +65,28 @@ pub(crate) trait WstrCommon: where for <'s> &'s Self: WstrRefCommon {
 }
 
 pub(crate) trait WstrRefCommon {
+    type Chars: Iterator<Item=char> + CharsCommon;
+
+    /// Iterate over, roughly, characters
+    ///
+    /// This is not guaranteed to work very well in the presence of non-Unicode input,
+    /// or strange encodings.
+    ///
+    /// The properties we rely on are:
+    ///
+    ///  * Where the input contains ASCII characters `$` `{` `}` `~` `/` `\\`,
+    ///    they come out of the iterator in the right place.
+    ///
+    ///  * Where the input contains characters that are found in variable names the user
+    ///    wants to substitute, they come out properly in the right place,
+    ///    and they are recognised as Unicode letters.
+    ///
+    ///  * The return value from `wstr_len` can be used in slicing calculations.
+    fn chars_approx(self) -> Self::Chars;
+}
+
+pub(crate) trait CharsCommon {
+    fn wstr_len(&self) -> usize;
 }
 
 /// Extra methods on `OString`
