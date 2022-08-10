@@ -26,7 +26,7 @@ use std::path::Path;
 /// use std::path::{PathBuf, Path};
 /// use std::borrow::Cow;
 ///
-/// fn home_dir() -> Option<PathBuf> { Some(Path::new("/home/user").into()) }
+/// fn home_dir() -> Option<PathBuf> { Some("/home/user".into()) }
 ///
 /// fn get_env(name: &str) -> Result<Option<&'static str>, &'static str> {
 ///     match name {
@@ -112,7 +112,7 @@ where
 /// use std::path::{PathBuf, Path};
 /// use std::borrow::Cow;
 ///
-/// fn home_dir() -> Option<PathBuf> { Some(Path::new("/home/user").into()) }
+/// fn home_dir() -> Option<PathBuf> { Some("/home/user".into()) }
 ///
 /// fn get_env(name: &str) -> Option<&'static str> {
 ///     match name {
@@ -567,7 +567,7 @@ where
 /// ```
 /// use std::path::{PathBuf, Path};
 ///
-/// fn home_dir() -> Option<PathBuf> { Some(Path::new("/home/user").into()) }
+/// fn home_dir() -> Option<PathBuf> { Some("/home/user".into()) }
 ///
 /// assert_eq!(
 ///    shellexpand::tilde_with_context("~/some/dir", home_dir),
@@ -630,7 +630,7 @@ where
 
 #[cfg(test)]
 mod tilde_tests {
-    use std::path::{Path, PathBuf};
+    use std::path::PathBuf;
 
     use super::{tilde, tilde_with_context};
 
@@ -650,7 +650,7 @@ mod tilde_tests {
     #[test]
     fn test_with_tilde() {
         fn hd() -> Option<PathBuf> {
-            Some(Path::new("/home/dir").into())
+            Some("/home/dir".into())
         }
 
         assert_eq!(tilde_with_context("whatever/path", hd), "whatever/path");
@@ -855,14 +855,14 @@ mod env_test {
 
 #[cfg(test)]
 mod full_tests {
-    use std::path::{Path, PathBuf};
+    use std::path::PathBuf;
 
     use super::{full_with_context, tilde_with_context};
 
     #[test]
     fn test_quirks() {
         fn hd() -> Option<PathBuf> {
-            Some(Path::new("$VAR").into())
+            Some("$VAR".into())
         }
         fn env(s: &str) -> Result<Option<&'static str>, ()> {
             match s {
@@ -898,12 +898,12 @@ mod full_tests {
 
     #[test]
     fn test_tilde_expansion() {
-        fn home_dir() -> Option<PathBuf> {
-            Some(Path::new("/home/user").into())
+        fn hd() -> Option<PathBuf> {
+            Some("/home/user".into())
         }
 
         assert_eq!(
-            tilde_with_context("~/some/dir", home_dir),
+            tilde_with_context("~/some/dir", hd),
             "/home/user/some/dir"
         );
     }
