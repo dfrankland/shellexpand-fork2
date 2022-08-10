@@ -13,6 +13,11 @@ keywords = ["strings", "shell", "variables"]
 [dependencies]
 dirs = "4.0"
 
+bstr = { version = "1.0.0-pre.2", optional = true }
+os_str_bytes = { version = "6", optional = true }
+
+[features]
+path = ["bstr", "os_str_bytes" ]
+
 [lib]
 name = "shellexpand"
-
