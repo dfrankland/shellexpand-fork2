@@ -40,6 +40,9 @@ impl<'s> WstrRefCommon for &'s RawOsStr {
 }
 
 impl OStringCommon for OsString {
+    fn push_str(&mut self, x: &str) { self.push(x) }
+    fn push_wstr(&mut self, x: &RawOsStr) { self.push(x.to_os_str()) }
+    fn push_xstr(&mut self, x: &Path) { self.push(x.as_os_str()) }
 }
 
 impl PathBufExt for PathBuf {

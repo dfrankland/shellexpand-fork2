@@ -360,7 +360,7 @@ where
         let mut input_str = input_str;
         let mut next_dollar_idx = idx;
         loop {
-            result.push_str(&input_str[..next_dollar_idx]);
+            result.push_wstr(&input_str[..next_dollar_idx]);
 
             input_str = &input_str[next_dollar_idx..];
             if input_str.is_empty() {
@@ -393,7 +393,7 @@ where
                         match context(var_name) {
                             // if we have the variable set to some value
                             Ok(Some(var_value)) => {
-                                result.push_str(var_value.as_ref());
+                                result.push_xstr(var_value.as_ref());
                                 input_str = &input_str[closing_brace_idx + 1..];
                                 next_dollar_idx = find_dollar(input_str);
                             }
@@ -414,7 +414,7 @@ where
                                     (_, None) => &input_str[..closing_brace_idx + 1],
                                 };
 
-                                result.push_str(value);
+                                result.push_wstr(value);
                                 input_str = &input_str[closing_brace_idx + 1..];
                                 next_dollar_idx = find_dollar(input_str);
                             }
@@ -422,7 +422,7 @@ where
                     }
                     // unbalanced braces
                     None => {
-                        result.push_str(&input_str[..2]);
+                        result.push_wstr(&input_str[..2]);
                         input_str = &input_str[2..];
                         next_dollar_idx = find_dollar(input_str);
                     }
@@ -441,18 +441,18 @@ where
                 let var_name = &input_str[1..end_idx];
                 match try_lookup!(var_name, context(var_name)) {
                     Some(var_value) => {
-                        result.push_str(var_value.as_ref());
+                        result.push_xstr(var_value.as_ref());
                         input_str = &input_str[end_idx..];
                         next_dollar_idx = find_dollar(input_str);
                     }
                     None => {
-                        result.push_str(&input_str[..end_idx]);
+                        result.push_wstr(&input_str[..end_idx]);
                         input_str = &input_str[end_idx..];
                         next_dollar_idx = find_dollar(input_str);
                     }
                 }
             } else {
-                result.push('$');
+                result.push_str("$");
                 input_str = if next_char == Some('$') {
                     &input_str[2..] // skip the next dollar for escaping
                 } else {

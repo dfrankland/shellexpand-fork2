@@ -49,4 +49,12 @@ pub(crate) trait WstrRefCommon {
 
 /// Extra methods on `OString`
 pub(crate) trait OStringCommon {
+    /// Append a plain `str` (used for literal text)
+    fn push_str(&mut self, x: &str);
+
+    /// Append a `Wstr` (used for copying through pieces of the input)
+    fn push_wstr(&mut self, x: &Wstr);
+
+    /// Append an `Xstr` (used for copying through variable lookup results)
+    fn push_xstr(&mut self, x: &Xstr);
 }
