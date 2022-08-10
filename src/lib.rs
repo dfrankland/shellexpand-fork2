@@ -24,7 +24,7 @@
 //! if the string starts with a variable whose value starts with a `~`, then this tilde
 //! won't be expanded.
 //!
-//! All functions return [`Cow<str>`] because it is possible for their input not to contain anything
+//! All functions return [`Cow<str>`][Cow] because it is possible for their input not to contain anything
 //! which triggers the expansion. In that case performing allocations can be avoided.
 //!
 //! Please note that by default unknown variables in environment expansion are left as they are
@@ -87,6 +87,8 @@
 //!
 //! The above example also demonstrates the flexibility of context function signatures: the context
 //! function may return anything which can be `AsRef`ed into a string slice.
+//!
+//! [Cow]: std::borrow::Cow
 
 mod funcs;
 pub use funcs::*;
