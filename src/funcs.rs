@@ -243,11 +243,10 @@ pub struct LookupError<E> {
 
 impl<E: fmt::Display> fmt::Display for LookupError<E> {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        write!(
-            f,
-            "error looking key '{}' up: {}",
-            self.var_name, self.cause
-        )
+        write!(f, "error looking key '")?;
+        self.var_name.display_possibly_lossy(f)?;
+        write!(f, "' up: {}", self.cause)?;
+        Ok(())
     }
 }
 

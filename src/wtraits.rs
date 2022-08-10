@@ -62,6 +62,9 @@ pub(crate) trait WstrCommon: where for <'s> &'s Self: WstrRefCommon {
     /// Used for variable name lookups.  Our variable lookup API passes Unicode variable names
     /// to the caller.  (Any non-Unicode we find is therefore, by definition, an undefined variable).
     fn as_str(&self) -> Option<&str>;
+
+    /// Write this input string in a possibly-lossy way, for use in error messages
+    fn display_possibly_lossy(&self, f: &mut fmt::Formatter) -> fmt::Result;
 }
 
 pub(crate) trait WstrRefCommon {
