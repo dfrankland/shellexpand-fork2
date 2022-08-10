@@ -92,3 +92,6 @@
 
 mod strings;
 pub use strings::funcs::*;
+
+#[cfg(feature = "path")]
+pub mod path;

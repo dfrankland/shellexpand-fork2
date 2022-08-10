@@ -1,7 +1,7 @@
-use std::borrow::Cow;
 use std::env::VarError;
 use std::error::Error;
-use std::fmt;
+
+use super::wtraits::*;
 
 #[cfg(test)]
 mod test;

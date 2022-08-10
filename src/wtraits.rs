@@ -1,0 +1,52 @@
+
+pub use std::borrow::Cow;
+pub use std::fmt;
+pub use std::path::PathBuf;
+
+/// External borrowed form; inputs are generally of tyep AsRef<Xstr>
+pub type Xstr = super::Xstr;
+
+/// Working form of the input
+///
+/// Usually converted from `AsRef<Xstr)`.
+/// This is different from `Wstr` because it might need to have copied the input,
+/// in which case the working `Wstr` need to borrow from it.
+///
+/// Either `Wstr`, or something which derefs to it
+pub type WInput<'s> = super::WInput<'s>;
+
+/// Working purely-borrowed form
+pub type Wstr = super::Wstr;
+
+/// Output accumulator
+///
+/// This is awkward to read through again - but we generally only want to scan things once.
+pub type OString = super::OString;
+
+/// Owned version of Xstr
+pub(crate) type XString = <Xstr as ToOwned>::Owned;
+
+/// Owned version of Wstr
+pub(crate) type WString = <Wstr as ToOwned>::Owned;
+
+/// Extra methods (and requirements) on `Xstr` and `XString`
+pub(crate) trait XstrCommon: AsRefXstrCommon where str: AsRef<Self>, PathBuf: PathBufExt {
+    fn from_str(s: &str) -> &Self { s.as_ref() }
+}
+
+pub(crate) trait AsRefXstrCommon {
+}
+
+pub(crate) trait PathBufExt {
+}
+
+/// Extra methods (and requirements) on `Wstr`
+pub(crate) trait WstrCommon: where for <'s> &'s Self: WstrRefCommon {
+}
+
+pub(crate) trait WstrRefCommon {
+}
+
+/// Extra methods on `OString`
+pub(crate) trait OStringCommon {
+}
