@@ -43,6 +43,11 @@ pub(crate) trait AsRefXstrCommon {
 }
 
 pub(crate) trait PathBufExt {
+    /// Converts a `PathBuf` into an `XString` (input string type), if possible
+    ///
+    /// Our input string type might not be able to represent a non-Unicode path.
+    /// In that case, this function returns `None`.
+    fn hopefully_into_xstring(self) -> Option<XString>;
 }
 
 /// Extra methods (and requirements) on `Wstr`
