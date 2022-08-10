@@ -53,7 +53,12 @@ and examples.
 
 ## Changelog
 
-### Version 2.2.x - unreleased
+### Version 3.x - unreleased
+
+Breaking changes:
+
+* `tilde_with_context` and `full_with_context` now expect home directories as `str`, not `Path`.
+  If you want to deal in Path, use the forthcoming `paths` module.
 
 Significant changes:
 

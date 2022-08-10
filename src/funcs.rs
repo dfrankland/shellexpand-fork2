@@ -2,7 +2,6 @@ use std::borrow::Cow;
 use std::env::VarError;
 use std::error::Error;
 use std::fmt;
-use std::path::Path;
 
 /// Performs both tilde and environment expansion using the provided contexts.
 ///
@@ -26,7 +25,7 @@ use std::path::Path;
 /// use std::path::{PathBuf, Path};
 /// use std::borrow::Cow;
 ///
-/// fn home_dir() -> Option<PathBuf> { Some("/home/user".into()) }
+/// fn home_dir() -> Option<String> { Some("/home/user".into()) }
 ///
 /// fn get_env(name: &str) -> Result<Option<&'static str>, &'static str> {
 ///     match name {
@@ -76,7 +75,7 @@ where
     SI: AsRef<str>,
     CO: AsRef<str>,
     C: FnMut(&str) -> Result<Option<CO>, E>,
-    P: AsRef<Path>,
+    P: AsRef<str>,
     HD: FnOnce() -> Option<P>,
 {
     env_with_context(input, context).map(|r| match r {
@@ -112,7 +111,7 @@ where
 /// use std::path::{PathBuf, Path};
 /// use std::borrow::Cow;
 ///
-/// fn home_dir() -> Option<PathBuf> { Some("/home/user".into()) }
+/// fn home_dir() -> Option<String> { Some("/home/user".into()) }
 ///
 /// fn get_env(name: &str) -> Option<&'static str> {
 ///     match name {
@@ -153,7 +152,7 @@ where
     SI: AsRef<str>,
     CO: AsRef<str>,
     C: FnMut(&str) -> Option<CO>,
-    P: AsRef<Path>,
+    P: AsRef<str>,
     HD: FnOnce() -> Option<P>,
 {
     match full_with_context(input, home_dir, move |s| Ok::<Option<CO>, ()>(context(s))) {
@@ -207,7 +206,19 @@ pub fn full<SI: ?Sized>(input: &SI) -> Result<Cow<str>, LookupError<VarError>>
 where
     SI: AsRef<str>,
 {
-    full_with_context(input, dirs::home_dir, |s| std::env::var(s).map(Some))
+    full_with_context(input, home_dir, |s| std::env::var(s).map(Some))
+}
+
+fn home_dir() -> Option<String> {
+    let hd = dirs::home_dir()?;
+
+    // If the home directory is not valid Unicode, we might not be able to substitute it.
+    // We don't have an error reporting channel suitable for this (very unusual) situation.
+    // If it happens, we just return `None`, causing `~`-substitution to not occur.
+    //
+    // In `shellexpand` 2.x, we use `Path::display()`, instead, which is lossy - so we would
+    // use a wrong pathname.  That is definitely worse.
+    hd.into_os_string().into_string().ok()
 }
 
 /// Represents a variable lookup error.
@@ -556,8 +567,12 @@ where
 /// This function has three generic type parameters: `SI` represents the input string, `P` is the
 /// output of a context lookup, and `HD` is the context closure. `SI` must be a type, a reference
 /// to which can be converted to a string slice via [`AsRef<str>`], and `P` must be a type, a
-/// reference to which can be converted to a `Path` via [`AsRef<Path>`]. For example, `P` may be
-/// [`Path`], [`std::path::PathBuf`] or [`Cow<Path>`], which gives a lot of flexibility.
+/// reference to which can be converted to a `str` via [`AsRef<str>`].
+/// Home directories which are available only as a `Path` are not supported here,
+/// because they cannot be represented in the output string.
+// TODO: add this when the module exists:
+// If you wish to support home directories which are not valid Unicode,
+// use the [`path`](crate::path) module.
 ///
 /// If you need to expand the tilde into the actual user home directory, you can use [`tilde()`] or
 /// [`full()`] functions.
@@ -567,7 +582,7 @@ where
 /// ```
 /// use std::path::{PathBuf, Path};
 ///
-/// fn home_dir() -> Option<PathBuf> { Some("/home/user".into()) }
+/// fn home_dir() -> Option<String> { Some("/home/user".into()) }
 ///
 /// assert_eq!(
 ///    shellexpand::tilde_with_context("~/some/dir", home_dir),
@@ -577,7 +592,7 @@ where
 pub fn tilde_with_context<SI: ?Sized, P, HD>(input: &SI, home_dir: HD) -> Cow<str>
 where
     SI: AsRef<str>,
-    P: AsRef<Path>,
+    P: AsRef<str>,
     HD: FnOnce() -> Option<P>,
 {
     let input_str = input.as_ref();
@@ -587,7 +602,7 @@ where
             || (cfg!(windows) && input_after_tilde.starts_with('\\'))
         {
             if let Some(hd) = home_dir() {
-                let result = format!("{}{}", hd.as_ref().display(), input_after_tilde);
+                let result = format!("{}{}", hd.as_ref(), input_after_tilde);
                 result.into()
             } else {
                 // home dir is not available
@@ -625,18 +640,16 @@ pub fn tilde<SI: ?Sized>(input: &SI) -> Cow<str>
 where
     SI: AsRef<str>,
 {
-    tilde_with_context(input, dirs::home_dir)
+    tilde_with_context(input, home_dir)
 }
 
 #[cfg(test)]
 mod tilde_tests {
-    use std::path::PathBuf;
-
     use super::{tilde, tilde_with_context};
 
     #[test]
     fn test_with_tilde_no_hd() {
-        fn hd() -> Option<PathBuf> {
+        fn hd() -> Option<String> {
             None
         }
 
@@ -649,7 +662,7 @@ mod tilde_tests {
 
     #[test]
     fn test_with_tilde() {
-        fn hd() -> Option<PathBuf> {
+        fn hd() -> Option<String> {
             Some("/home/dir".into())
         }
 
@@ -855,13 +868,11 @@ mod env_test {
 
 #[cfg(test)]
 mod full_tests {
-    use std::path::PathBuf;
-
     use super::{full_with_context, tilde_with_context};
 
     #[test]
     fn test_quirks() {
-        fn hd() -> Option<PathBuf> {
+        fn hd() -> Option<String> {
             Some("$VAR".into())
         }
         fn env(s: &str) -> Result<Option<&'static str>, ()> {
@@ -898,7 +909,7 @@ mod full_tests {
 
     #[test]
     fn test_tilde_expansion() {
-        fn hd() -> Option<PathBuf> {
+        fn hd() -> Option<String> {
             Some("/home/user".into())
         }
 
