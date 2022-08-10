@@ -90,5 +90,5 @@
 //!
 //! [Cow]: std::borrow::Cow
 
-mod funcs;
-pub use funcs::*;
+mod strings;
+pub use strings::funcs::*;
