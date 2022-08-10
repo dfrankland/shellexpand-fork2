@@ -21,6 +21,7 @@ impl XstrCommon for str {
 }
 
 impl<S: AsRef<str> + ?Sized> AsRefXstrCommon for S {
+    fn into_winput(&self) -> &str { self.as_ref() }
     fn into_ocow(&self) -> Cow<'_, str> { self.as_ref().into() }
 }
 

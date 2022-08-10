@@ -88,7 +88,10 @@ where
         Cow::Owned(s) => {
             // if the original string does not start with a tilde but the processed one does,
             // then the tilde is contained in one of variables and should not be expanded
-            if !input.as_ref().starts_with('~') && s.starts_with('~') {
+            // (We must convert the input to WInput here because it might be `AsRef<Path>`.
+            // and `Path`'s `starts_with` checks only whole components;
+            // and `OsStr` doesn't let us test prefixes at all.)
+            if !input.into_winput().starts_with('~') && s.starts_with("~") {
                 // return as is
                 s.into()
             } else if let Cow::Owned(s) = tilde_with_context(&s, home_dir) {
@@ -353,11 +356,11 @@ where
     CO: AsRef<Xstr>,
     C: FnMut(&str) -> Result<Option<CO>, E>,
 {
-    let input_str = input.as_ref();
+    let input_str = input.into_winput();
     if let Some(idx) = input_str.find('$') {
         let mut result = OString::with_capacity(input_str.len());
 
-        let mut input_str = input_str;
+        let mut input_str = input_str.as_wstr();
         let mut next_dollar_idx = idx;
         loop {
             result.push_wstr(&input_str[..next_dollar_idx]);
@@ -601,7 +604,7 @@ where
     P: AsRef<Xstr>,
     HD: FnOnce() -> Option<P>,
 {
-    let input_str = input.as_ref();
+    let input_str = input.into_winput();
     if let Some(input_after_tilde) = input_str.strip_prefix('~') {
         if input_after_tilde.is_empty()
             || input_after_tilde.starts_with('/')

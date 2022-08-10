@@ -35,6 +35,9 @@ pub(crate) trait XstrCommon: AsRefXstrCommon where str: AsRef<Self>, PathBuf: Pa
 }
 
 pub(crate) trait AsRefXstrCommon {
+    /// Convert an input string into our working (possibly buffered) form
+    fn into_winput(&self) -> WInput;
+
     /// Convert an unmodified input string back into the public output type
     fn into_ocow(&self) -> Cow<'_, Xstr>;
 }
@@ -44,6 +47,11 @@ pub(crate) trait PathBufExt {
 
 /// Extra methods (and requirements) on `Wstr`
 pub(crate) trait WstrCommon: where for <'s> &'s Self: WstrRefCommon {
+    /// Turn something which might be ` derefs to a `Wstr` into a `Wstr`
+    ///
+    /// We want this at call sites that have `Winput`, which don't otherwise know whether to deref.
+    fn as_wstr(&self) -> &Self { self }
+
     /// Get this bit of the input as a plain string, if it is Unicode
     ///
     /// Used for variable name lookups.  Our variable lookup API passes Unicode variable names

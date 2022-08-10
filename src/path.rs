@@ -31,6 +31,7 @@ impl XstrCommon for Path {
 }
 
 impl<P: AsRef<Path> + ?Sized> AsRefXstrCommon for P {
+    fn into_winput(&self) -> Cow<'_, RawOsStr> { RawOsStr::new(self.as_ref().as_os_str()) }
     fn into_ocow(&self) -> Cow<'_, Path> { self.as_ref().into() }
 }
 
