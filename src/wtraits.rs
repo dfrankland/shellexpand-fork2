@@ -42,6 +42,11 @@ pub(crate) trait PathBufExt {
 
 /// Extra methods (and requirements) on `Wstr`
 pub(crate) trait WstrCommon: where for <'s> &'s Self: WstrRefCommon {
+    /// Get this bit of the input as a plain string, if it is Unicode
+    ///
+    /// Used for variable name lookups.  Our variable lookup API passes Unicode variable names
+    /// to the caller.  (Any non-Unicode we find is therefore, by definition, an undefined variable).
+    fn as_str(&self) -> Option<&str>;
 }
 
 pub(crate) trait WstrRefCommon {

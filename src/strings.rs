@@ -24,6 +24,7 @@ impl<S: AsRef<str> + ?Sized> AsRefXstrCommon for S {
 }
 
 impl WstrCommon for str {
+    fn as_str(&self) -> Option<&str> { Some(self) }
 }
 
 impl<'s> WstrRefCommon for &'s str {

@@ -370,6 +370,9 @@ where
             fn find_dollar(s: &Wstr) -> usize {
                 s.find('$').unwrap_or(s.len())
             }
+            let mut lookup = |var_name: &Wstr| {
+                var_name.as_str().and_then(|v| context(v).transpose()).transpose()
+            };
 
             let mut next_chars = input_str[1..].chars();
             let next_char = next_chars.next();
@@ -390,7 +393,7 @@ where
                         };
 
                         let var_name = &input_str[2..var_name_end_idx];
-                        match context(var_name) {
+                        match lookup(var_name) {
                             // if we have the variable set to some value
                             Ok(Some(var_value)) => {
                                 result.push_xstr(var_value.as_ref());
@@ -439,7 +442,7 @@ where
                 }
 
                 let var_name = &input_str[1..end_idx];
-                match try_lookup!(var_name, context(var_name)) {
+                match try_lookup!(var_name, lookup(var_name)) {
                     Some(var_value) => {
                         result.push_xstr(var_value.as_ref());
                         input_str = &input_str[end_idx..];

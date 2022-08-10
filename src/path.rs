@@ -34,6 +34,7 @@ impl<P: AsRef<Path> + ?Sized> AsRefXstrCommon for P {
 }
 
 impl WstrCommon for RawOsStr {
+    fn as_str(&self) -> Option<&str> { self.to_str() }
 }
 
 impl<'s> WstrRefCommon for &'s RawOsStr {
