@@ -1,5 +1,4 @@
 
-#![allow(dead_code)]
 use std::fmt::Display;
 use std::str::Chars;
 

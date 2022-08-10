@@ -1,7 +1,4 @@
 
-#![allow(dead_code)]
-#![allow(unused_imports)]
-
 use std::ffi::OsString;
 use std::path::Path;
 
@@ -11,11 +8,9 @@ use bstr::ByteSlice as _;
 pub(crate) mod wtraits;
 use wtraits::*;
 
-// We will include funcs again here.  But we can't do that until all the varying
-// pieces are in place, and it has been taught to use them all.
-//#[path="funcs.rs"]
-//pub(crate) mod funcs;
-//pub use funcs::*;
+#[path="funcs.rs"]
+pub(crate) mod funcs;
+pub use funcs::*;
 
 use os_str_bytes::RawOsStr;
 

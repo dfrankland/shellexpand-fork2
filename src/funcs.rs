@@ -578,9 +578,8 @@ where
 /// reference to which can be converted to a `str` via [`AsRef<str>`].
 /// Home directories which are available only as a `Path` are not supported here,
 /// because they cannot be represented in the output string.
-// TODO: add this when the module exists:
-// If you wish to support home directories which are not valid Unicode,
-// use the [`path`](crate::path) module.
+/// If you wish to support home directories which are not valid Unicode,
+/// use the [`path`](crate::path) module.
 ///
 /// If you need to expand the tilde into the actual user home directory, you can use [`tilde()`] or
 /// [`full()`] functions.
