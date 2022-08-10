@@ -611,8 +611,11 @@ where
             || (cfg!(windows) && input_after_tilde.starts_with('\\'))
         {
             if let Some(hd) = home_dir() {
-                let result = format!("{}{}", hd.as_ref(), input_after_tilde);
-                result.into()
+                let hd = hd.into_winput();
+                let mut result = OString::with_capacity(hd.len() + input_after_tilde.len());
+                result.push_wstr(hd.as_wstr());
+                result.push_wstr(input_after_tilde);
+                result.into_ocow()
             } else {
                 // home dir is not available
                 input.into_ocow()
