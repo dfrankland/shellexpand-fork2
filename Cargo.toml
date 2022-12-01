@@ -17,6 +17,10 @@ bstr = { version = "1.0.0-pre.2", optional = true }
 os_str_bytes = { version = "6", optional = true }
 
 [features]
+default = ["base-0"]
+full = ["base-0", "path"]
+
+base-0 = []
 path = ["bstr", "os_str_bytes" ]
 
 [lib]
