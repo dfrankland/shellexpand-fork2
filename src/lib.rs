@@ -95,3 +95,6 @@ pub use strings::funcs::*;
 
 #[cfg(feature = "path")]
 pub mod path;
+
+#[cfg(not(feature = "base-0"))]
+compile_error!("You must enable the base-0 feature.  See the crate-level README.");
