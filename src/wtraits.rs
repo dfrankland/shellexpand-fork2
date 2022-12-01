@@ -140,6 +140,10 @@ pub(crate) trait WstrCommon: where for <'s> &'s Self: WstrRefCommon {
     fn as_str(&self) -> Option<&str>;
 
     /// Length, in a form suitable for slicing
+    ///
+    /// Calling this `len` is only reasonable because the `Wstr` type either
+    /// doesn't have a `len` method of its own (true of `RawOsStr`, for paths),
+    /// or has one which works the same (true of `str`, for strings).
     fn len(&self) -> usize;
 
     /// Write this input string in a possibly-lossy way, for use in error messages
