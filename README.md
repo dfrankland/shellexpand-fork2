@@ -44,7 +44,7 @@ Just add a dependency in your `Cargo.toml`:
 
 ```toml
 [dependencies]
-shellexpand = "2.1"
+shellexpand = "3.0"
 ```
 
 See the crate documentation (a link is present in the beginning of this readme) for more information
@@ -70,7 +70,7 @@ without a semver break.
 
 ## Changelog
 
-### Version 3.x - unreleased
+### Version 3.0.0 - 2022-12-01
 
 Breaking changes:
 
