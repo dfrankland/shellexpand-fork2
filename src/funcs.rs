@@ -296,7 +296,7 @@ fn is_valid_var_name_char(c: char) -> bool {
 /// replacing all shell-like variable sequences with the corresponding values obtained via the
 /// `context` function. The latter may return an error; in this case the error will be returned
 /// immediately, along with the name of the offending variable. Also the context function may
-/// return [`Ok(None)`], indicating that the given variable is not available; in this case the
+/// return `Ok(None)`, indicating that the given variable is not available; in this case the
 /// variable sequence is left as it is in the output string.
 ///
 /// The syntax of variables resembles the one of bash-like shells: all of `$VAR`, `${VAR}`,

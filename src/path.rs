@@ -1,7 +1,7 @@
-//! Expansion of `Path` values
+//! Expansion of [`Path`] values
 //!
 //! These functions are the same as the ones in the crate toplevel,
-//! except that they take `Path`s as input and return `Cow<Path>`.
+//! except that they take [`Path`]s as input and return `Cow<Path>`.
 //!
 //! (Note that the individual doc comments and examples still refer to
 //! `str` and `String` and so on - please refer to the actual types.
