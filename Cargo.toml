@@ -1,6 +1,7 @@
 [package]
 name = "shellexpand"
 version = "2.1.2"
+edition = "2018"
 authors = ["Vladimir Matveev <vmatveev@citrine.cc>", "Ian Jackson <iwj@torproject.org>"]
 license = "MIT/Apache-2.0"
 description = "Shell-like expansions in strings"
@@ -11,6 +12,12 @@ keywords = ["strings", "shell", "variables"]
 
 [dependencies]
 dirs = "4.0"
+
+bstr = { version = "1.0.0-pre.2", optional = true }
+os_str_bytes = { version = "6", optional = true }
+
+[features]
+path = ["bstr", "os_str_bytes" ]
 
 [lib]
 name = "shellexpand"

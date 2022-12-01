@@ -53,6 +53,18 @@ and examples.
 
 ## Changelog
 
+### Version 3.x - unreleased
+
+Breaking changes:
+
+* `tilde_with_context` and `full_with_context` now expect home directories as `str`, not `Path`.
+  If you want to deal in Path, use the forthcoming `paths` module.
+
+Significant changes:
+
+* Use Rust 2018, bumping MSRV to 1.31.0.
+* New `path` module, and corresponding cargo feature.
+
 ### Version 2.1.2
 
 Minor changes:
