@@ -22,9 +22,11 @@ pub(crate) type Xstr = super::Xstr;
 ///
 /// For strings, this is simply `&'s str`; 
 ///
-/// For paths, it can be necessary to copy-convert the input to a new owned form,
-/// namely `Cow<'s, RawOsStr>`.
-/// That's what this type is.
+/// For paths, this is `Cow<'s, RawOsStr>`.
+/// This is because it can be necessary to copy-convert the input
+/// to a different representation.
+/// (This happens only on Windows, whose native character encoding UTF-16, which is deranged;
+/// on Unix, I believe this is always `Cow::Borrowed`.)
 pub(crate) type WInput<'s> = super::WInput<'s>;
 
 /// Working, definitely-borrowed, form of the input
@@ -55,7 +57,7 @@ pub(crate) type XString = <Xstr as ToOwned>::Owned;
 ///
 /// `String` or `Restring`.
 ///
-/// Currently used only for the variable name in  `home_dir()`.
+/// Currently used only for the variable name in `LookupError`.
 ///
 /// XXX should not exist since we don't want RawOsString in our public API
 pub(crate) type WString = <Wstr as ToOwned>::Owned;
@@ -65,46 +67,76 @@ pub(crate) type WString = <Wstr as ToOwned>::Owned;
 /// This is implemented only for the single type `Xstr` (ie, for `str`, or `Path`).
 ///
 /// The bound `str: AsRef<self>`
-/// ensures that we can cheaply borrow a normal string as an `Xstr`.
+/// declares that we can cheaply borrow a normal string as an `Xstr`.
 ///
 /// The bound `PathBuf: `[`PathBufExt`]
-/// ensures that `Pathbuf.`[`hopefully_into_xstring()`](PathBufExt::hopefully_into_xstring) is available -
+/// declares that
+/// `Pathbuf.`[`hopefully_into_xstring()`](PathBufExt::hopefully_into_xstring) is available -
 /// ie, that you can try to obtain an `XString` from a `PathBuf`,
 /// which is relevant for home directories and tilde substitution.
+///
+/// These bounds (and therefore this trait), including the supertrait,
+/// are not needed for the code to compile,
+/// since we don't have significant amounts of generic code.
+/// But they serve as compiler-checked documentation.
 pub(crate) trait XstrCommon: AsRefXstrCommon where str: AsRef<Self>, PathBuf: PathBufExt {
 }
 
-/// Extra methods on `AsRef<`[`Xstr`]`>`
+/// Methods on `AsRef<`[`Xstr`]`>`
 ///
-/// This is implemented for `S: AsRef<Xstr>`
-/// (separately for the two versions of `Xstr`).
+/// These methods are used by the implementation in `funcs`
+/// to convert the input into the working form,
+/// or, to be able to return it unmodified.
+///
+/// This is implemented (only) for `S: AsRef<Xstr>`.
 pub(crate) trait AsRefXstrCommon {
-    /// Convert an input string into our working (possibly buffered) form
+    /// Convert an input string into our working form
     fn into_winput(&self) -> WInput;
 
     /// Convert an unmodified input string back into the public output type
+    ///
+    /// Called when inspection of the string tells us we didn't need to make any substitutions.
     fn into_ocow(&self) -> Cow<'_, Xstr>;
 }
 
+/// Extension trait on `PathBuf`
+///
+/// Implemented separately by the code for
+/// strings (returning `Option<String>`)
+/// and paths (returning `Option<PathBuf>`)
 pub(crate) trait PathBufExt {
     /// Converts a `PathBuf` into an `XString` (input string type), if possible
     ///
-    /// Our input string type might not be able to represent a non-Unicode path.
+    /// We might not be able to represent a non-Unicode path.
     /// In that case, this function returns `None`.
     fn hopefully_into_xstring(self) -> Option<XString>;
 }
 
-/// Extra methods (and requirements) on `Wstr`
+/// Methods (and bounds) on `Wstr`
+///
+/// `funcs` may also use inherent methods, including slicing,
+/// provided they are implemented for both `str` and `RawOsString`,
+/// with suitable semantics.
+///
+/// The bound declares that `&str` or `&RawOsStr` implements `WstrRefCommon`
+/// so that [`.chars_approx()`](WstrRefCommon::chars_approx) is available.
 pub(crate) trait WstrCommon: where for <'s> &'s Self: WstrRefCommon {
-    /// Turn something which might be ` derefs to a `Wstr` into a `Wstr`
+    /// Turn something which maybe derefs to a `Wstr` into a `Wstr`
     ///
-    /// We want this at call sites that have `Winput`, which don't otherwise know whether to deref.
+    /// This allows us to use method call autoderef.
+    ///
+    /// We want this at call sites that have [`WInput`],
+    /// which don't otherwise know whether to deref:
+    /// for strings, `WInput` is `&str`,
+    /// and is therefore already a `&Wstr` (which is also `&str`).
+    /// whereas for paths, `WInput` is `Cow<Path>` which derefs to `&Wstr` (ie `&Path`).
     fn as_wstr(&self) -> &Self { self }
 
     /// Get this bit of the input as a plain string, if it is Unicode
     ///
     /// Used for variable name lookups.  Our variable lookup API passes Unicode variable names
-    /// to the caller.  (Any non-Unicode we find is therefore, by definition, an undefined variable).
+    /// to the caller.
+    /// (Any non-Unicode we find is therefore, by definition, an undefined variable).
     fn as_str(&self) -> Option<&str>;
 
     /// Length, in a form suitable for slicing
@@ -114,7 +146,13 @@ pub(crate) trait WstrCommon: where for <'s> &'s Self: WstrRefCommon {
     fn display_possibly_lossy(&self, f: &mut fmt::Formatter) -> fmt::Result;
 }
 
+/// Method on the reference [`&Wstr`](Wstr)
+///
+/// This can't be in the main [`WstrCommon`] trait because
+/// the type `Chars` would have a lifetime -
+/// ie it would be a GAT, which is very new in Rust and we don't want to rely on.
 pub(crate) trait WstrRefCommon {
+    /// Iterator over characters
     type Chars: Iterator<Item=char> + CharsCommon;
 
     /// Iterate over, roughly, characters
@@ -124,22 +162,28 @@ pub(crate) trait WstrRefCommon {
     ///
     /// The properties we rely on are:
     ///
-    ///  * Where the input contains ASCII characters `$` `{` `}` `~` `/` `\\`,
+    ///  * Where the input contains ASCII characters `$` `{` `}` `~` `/` `\`,
     ///    they come out of the iterator in the right place.
     ///
     ///  * Where the input contains characters that are found in variable names the user
     ///    wants to substitute, they come out properly in the right place,
     ///    and they are recognised as Unicode letters.
     ///
-    ///  * The return value from `wstr_len` can be used in slicing calculations.
+    ///  * The return value from [`.wstr_len()`](CharsCommon::wstr_len)
+    ///    can be used in slicing calculations.
     fn chars_approx(self) -> Self::Chars;
 }
 
+/// Methods on the characters iterator from [`Wstr.chars_approx()`](WstrRefCommon::chars_approx)
 pub(crate) trait CharsCommon {
     fn wstr_len(&self) -> usize;
 }
 
-/// Extra methods on `OString`
+/// Methods on [`OString`]
+///
+/// `funcs` may also use inherent methods,
+/// provided they are implemented for both `String` and `RawOsString`,
+/// with suitable semantics.
 pub(crate) trait OStringCommon {
     /// Append a plain `str` (used for literal text)
     fn push_str(&mut self, x: &str);

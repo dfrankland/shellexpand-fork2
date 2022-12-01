@@ -62,8 +62,6 @@ impl<'s> WstrRefCommon for &'s RawOsStr {
     /// On other Unix, at least ASCII will work right.
     /// On Windows things that use surrogates will possibly go wrong?
     /// On platforms where this is some mutant form of EBCDIC or something, this will be hopeless.
-    //
-    // This can't be in the main IStrExt trait because that would require TAIT.
     fn chars_approx(self) -> bstr::Chars<'s> {
         self.as_raw_bytes().chars()
     }
