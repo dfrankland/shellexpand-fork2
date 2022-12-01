@@ -223,6 +223,7 @@ where
 ///     })
 /// );
 /// ```
+#[cfg(feature = "tilde")]
 #[inline]
 pub fn full<SI: ?Sized>(input: &SI) -> Result<Cow<Xstr>, LookupError<VarError>>
 where
@@ -231,6 +232,7 @@ where
     full_with_context(input, home_dir, |s| std::env::var(s).map(Some))
 }
 
+#[cfg(feature = "tilde")]
 fn home_dir() -> Option<XString> {
     let hd = dirs::home_dir()?;
 
@@ -661,6 +663,7 @@ where
 ///     format!("{}/some/dir", hds)
 /// );
 /// ```
+#[cfg(feature = "tilde")]
 #[inline]
 pub fn tilde<SI: ?Sized>(input: &SI) -> Cow<Xstr>
 where

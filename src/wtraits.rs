@@ -6,6 +6,8 @@
 //! He type aliases, and even traits, here,
 //! are all different, in the two contexts.
 
+#![cfg_attr(not(feature = "full"), allow(dead_code))]
+
 pub(crate) use std::borrow::Cow;
 pub(crate) use std::fmt;
 pub(crate) use std::path::PathBuf;

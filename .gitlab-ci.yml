@@ -13,4 +13,5 @@ test:cargo:
     - cargo test --workspace --verbose
     - cargo test --workspace --verbose --no-default-features --features=base-0
     - cargo test --workspace --verbose --no-default-features --features=base-0,path
+    - cargo test --workspace --verbose --no-default-features --features=base-0,tilde
     - cargo test --workspace --verbose --no-default-features --features=full

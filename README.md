@@ -54,15 +54,19 @@ and examples.
 
 Functional features:
 
+ * `tilde` (on by default): support for tilde expansion (home directory).
  * `path` (in `full`): support for operations on `Path`s.
 
 Metafeatures:
 
  * `full`: all non-experimental, non-hazardous functionality.
  * `base-0` (on by default): basic functionality.
-   You must enable this feature,
-   (This arrangement allows us to split existing functionality into a new optional feature,
-   without a semver break.)
+   You must enable this feature.
+
+At the time of writing there is no experimental or hazardous functionality;
+if we introduce any it will be feature gated and not enabled by default nor part of `full`.
+Requiring `base-0` allows us to split existing functionality into a new optional feature,
+without a semver break.
 
 ## Changelog
 

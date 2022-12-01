@@ -11,17 +11,18 @@ readme = "README.md"
 keywords = ["strings", "shell", "variables"]
 
 [dependencies]
-dirs = "4.0"
+dirs = { version = "4.0", optional = true }
 
 bstr = { version = "1.0.0-pre.2", optional = true }
 os_str_bytes = { version = "6", optional = true }
 
 [features]
-default = ["base-0"]
-full = ["base-0", "path"]
+default = ["base-0", "tilde"]
+full = ["default", "path"]
 
 base-0 = []
 path = ["bstr", "os_str_bytes" ]
+tilde = ["dirs"]
 
 [lib]
 name = "shellexpand"
