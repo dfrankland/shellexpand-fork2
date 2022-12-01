@@ -17,7 +17,6 @@ pub type Wstr = str;
 
 pub type OString = String;
 
-/// Extra requirements on `Xstr`
 impl XstrCommon for str {
 }
 

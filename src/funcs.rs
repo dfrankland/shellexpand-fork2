@@ -1,3 +1,5 @@
+//! Implementation - **instantiated twice**
+//!
 //! **IMPORTANT NOTE TO IMPLEMENTORS**
 //!
 //! This module is included twice - there are two `mod` statements.
@@ -6,8 +8,11 @@
 //! This allows the same code to do double duty: it works with `str`, and also with `Path`.
 //! Working with `Path` is quite awkward and complicated - see `path.rs` for the type definitions.
 //!
-//! The `wtraits` module has some important traits for the types we use,
-//! but we also allow the use of inherent methods (if they do the right thing with the right types).
+//! The `wtraits` module has all the type names and traits we use,
+//! along with documentation of their semantics.
+//!
+//! But we also allow the use of inherent methods
+//! (if they do the right things with both the string and path types).
 
 use std::env::VarError;
 use std::error::Error;

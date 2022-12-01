@@ -1,39 +1,83 @@
+//! Type aliases and trait definitions for internal traits - **instantiated twice**
+//!
+//! Like `funcs`, this is instantiated twice, as
+//! [`crate::strings::wtraits`] and [`crate::path::wtraits`].
+//!
+//! He type aliases, and even traits, here,
+//! are all different, in the two contexts.
 
-pub use std::borrow::Cow;
-pub use std::fmt;
-pub use std::path::PathBuf;
+pub(crate) use std::borrow::Cow;
+pub(crate) use std::fmt;
+pub(crate) use std::path::PathBuf;
 
-/// External borrowed form; inputs are generally of tyep AsRef<Xstr>
-pub type Xstr = super::Xstr;
-
-/// Working form of the input
+/// External borrowed form; inputs are generally of type `AsRef<Xstr>`
 ///
-/// Usually converted from `AsRef<Xstr)`.
-/// This is different from `Wstr` because it might need to have copied the input,
-/// in which case the working `Wstr` need to borrow from it.
-///
-/// Either `Wstr`, or something which derefs to it
-pub type WInput<'s> = super::WInput<'s>;
+/// `str` for strings; [`Path`](std::path::Path) for paths.
+pub(crate) type Xstr = super::Xstr;
 
-/// Working purely-borrowed form
-pub type Wstr = super::Wstr;
-
-/// Output accumulator
+/// Working, possibly-owned, form of the input
 ///
-/// This is awkward to read through again - but we generally only want to scan things once.
-pub type OString = super::OString;
+/// Usually converted from `AsRef<`[`Xstr`]`>`,
+/// using [`.into_winput()`](AsRefXstrCommon::into_winput).
+///
+/// For strings, this is simply `&'s str`; 
+///
+/// For paths, it can be necessary to copy-convert the input to a new owned form,
+/// namely `Cow<'s, RawOsStr>`.
+/// That's what this type is.
+pub(crate) type WInput<'s> = super::WInput<'s>;
+
+/// Working, definitely-borrowed, form of the input
+///
+/// Most input-processing, such as slicing up the input, is done with this type.
+///
+/// `str` for strings, `RawOsStr` for paths.
+pub(crate) type Wstr = super::Wstr;
+
+/// Output accumulator (owned)
+///
+/// As we process input chunks, we add them to this.
+///
+/// This type doesn't provide an easy way to rescan it again -
+/// but we generally only want to scan things once.
+///
+/// `String`, or [`OsString`](std::ffi::OsString).
+pub(crate) type OString = super::OString;
 
 /// Owned version of Xstr
+///
+/// `String`, or `PathBuf`.
+///
+/// Currently used only as the return value from `home_dir()`.
 pub(crate) type XString = <Xstr as ToOwned>::Owned;
 
 /// Owned version of Wstr
+///
+/// `String` or `Restring`.
+///
+/// Currently used only for the variable name in  `home_dir()`.
+///
+/// XXX should not exist since we don't want RawOsString in our public API
 pub(crate) type WString = <Wstr as ToOwned>::Owned;
 
-/// Extra methods (and requirements) on `Xstr` and `XString`
+/// Extra bounds on [`Xstr`] (and hence, restrictions on [`XString`])
+///
+/// This is implemented only for the single type `Xstr` (ie, for `str`, or `Path`).
+///
+/// The bound `str: AsRef<self>`
+/// ensures that we can cheaply borrow a normal string as an `Xstr`.
+///
+/// The bound `PathBuf: `[`PathBufExt`]
+/// ensures that `Pathbuf.`[`hopefully_into_xstring()`](PathBufExt::hopefully_into_xstring) is available -
+/// ie, that you can try to obtain an `XString` from a `PathBuf`,
+/// which is relevant for home directories and tilde substitution.
 pub(crate) trait XstrCommon: AsRefXstrCommon where str: AsRef<Self>, PathBuf: PathBufExt {
-    fn from_str(s: &str) -> &Self { s.as_ref() }
 }
 
+/// Extra methods on `AsRef<`[`Xstr`]`>`
+///
+/// This is implemented for `S: AsRef<Xstr>`
+/// (separately for the two versions of `Xstr`).
 pub(crate) trait AsRefXstrCommon {
     /// Convert an input string into our working (possibly buffered) form
     fn into_winput(&self) -> WInput;
