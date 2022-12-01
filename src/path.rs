@@ -41,10 +41,7 @@ impl<P: AsRef<Path> + ?Sized> AsRefXstrCommon for P {
 impl WstrCommon for RawOsStr {
     fn as_str(&self) -> Option<&str> { self.to_str() }
     fn len(&self) -> usize { self.raw_len() }
-
-    fn display_possibly_lossy(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        f.write_str(&self.to_str_lossy())
-    }
+    fn to_ostring(&self) -> OsString { self.to_os_str().into_owned() }
 }
 
 impl<'s> WstrRefCommon for &'s RawOsStr {
@@ -79,6 +76,10 @@ impl OStringCommon for OsString {
     fn push_wstr(&mut self, x: &RawOsStr) { self.push(x.to_os_str()) }
     fn push_xstr(&mut self, x: &Path) { self.push(x.as_os_str()) }
     fn into_ocow(self) -> Cow<'static, Path> { PathBuf::from(self).into() }
+
+    fn display_possibly_lossy(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        f.write_str(&self.to_string_lossy())
+    }
 }
 
 impl PathBufExt for PathBuf {

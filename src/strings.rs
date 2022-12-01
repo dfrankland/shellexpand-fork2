@@ -28,10 +28,7 @@ impl<S: AsRef<str> + ?Sized> AsRefXstrCommon for S {
 impl WstrCommon for str {
     fn as_str(&self) -> Option<&str> { Some(self) }
     fn len(&self) -> usize { str::len(self) }
-
-    fn display_possibly_lossy(&self, f: &mut fmt::Formatter) -> fmt::Result {
-        Display::fmt(self, f)
-    }
+    fn to_ostring(&self) -> String { self.to_owned() }
 }
 
 impl<'s> WstrRefCommon for &'s str {
@@ -56,6 +53,10 @@ impl OStringCommon for String {
     fn push_wstr(&mut self, x: &str) { self.push_str(x) }
     fn push_xstr(&mut self, x: &str) { self.push_str(x) }
     fn into_ocow(self) -> Cow<'static, str> { self.into() }
+
+    fn display_possibly_lossy(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        Display::fmt(self, f)
+    }
 }
 
 impl PathBufExt for PathBuf {

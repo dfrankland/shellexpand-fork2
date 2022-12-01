@@ -43,6 +43,8 @@ pub(crate) type Wstr = super::Wstr;
 /// This type doesn't provide an easy way to rescan it again -
 /// but we generally only want to scan things once.
 ///
+/// Also used for error reporting, in `LookupError`.
+///
 /// `String`, or [`OsString`](std::ffi::OsString).
 pub(crate) type OString = super::OString;
 
@@ -52,15 +54,6 @@ pub(crate) type OString = super::OString;
 ///
 /// Currently used only as the return value from `home_dir()`.
 pub(crate) type XString = <Xstr as ToOwned>::Owned;
-
-/// Owned version of Wstr
-///
-/// `String` or `Restring`.
-///
-/// Currently used only for the variable name in `LookupError`.
-///
-/// XXX should not exist since we don't want RawOsString in our public API
-pub(crate) type WString = <Wstr as ToOwned>::Owned;
 
 /// Extra bounds on [`Xstr`] (and hence, restrictions on [`XString`])
 ///
@@ -146,8 +139,8 @@ pub(crate) trait WstrCommon: where for <'s> &'s Self: WstrRefCommon {
     /// or has one which works the same (true of `str`, for strings).
     fn len(&self) -> usize;
 
-    /// Write this input string in a possibly-lossy way, for use in error messages
-    fn display_possibly_lossy(&self, f: &mut fmt::Formatter) -> fmt::Result;
+    /// Convert to an `OString`, as used for error reporting etc.
+    fn to_ostring(&self) -> OString;
 }
 
 /// Method on the reference [`&Wstr`](Wstr)
@@ -200,4 +193,7 @@ pub(crate) trait OStringCommon {
 
     /// Convert an output string we have been accumulating into the public output type
     fn into_ocow(self) -> Cow<'static, Xstr>;
+
+    /// Write this input string in a possibly-lossy way, for use in error messages
+    fn display_possibly_lossy(&self, f: &mut fmt::Formatter) -> fmt::Result;
 }

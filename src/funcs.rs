@@ -252,7 +252,7 @@ fn home_dir() -> Option<XString> {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LookupError<E> {
     /// The name of the problematic variable inside the input string.
-    pub var_name: WString,
+    pub var_name: OString,
     /// The original error returned by the context function.
     pub cause: E,
 }
@@ -278,7 +278,7 @@ macro_rules! try_lookup {
             Ok(s) => s,
             Err(e) => {
                 return Err(LookupError {
-                    var_name: $name.to_owned(),
+                    var_name: $name.to_ostring(),
                     cause: e,
                 })
             }
@@ -425,7 +425,7 @@ where
                                     // return an error if we don't have a default and the variable is unset
                                     (Err(err), None) => {
                                         return Err(LookupError {
-                                            var_name: var_name.to_owned(),
+                                            var_name: var_name.to_ostring(),
                                             cause: err,
                                         });
                                     }
