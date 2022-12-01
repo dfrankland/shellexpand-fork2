@@ -17,21 +17,21 @@ pub type Wstr = str;
 
 pub type OString = String;
 
-impl XstrCommon for str {
+impl XstrRequirements for str {
 }
 
-impl<S: AsRef<str> + ?Sized> AsRefXstrCommon for S {
+impl<S: AsRef<str> + ?Sized> AsRefXstrExt for S {
     fn into_winput(&self) -> &str { self.as_ref() }
     fn into_ocow(&self) -> Cow<'_, str> { self.as_ref().into() }
 }
 
-impl WstrCommon for str {
+impl WstrExt for str {
     fn as_str(&self) -> Option<&str> { Some(self) }
     fn len(&self) -> usize { str::len(self) }
     fn to_ostring(&self) -> String { self.to_owned() }
 }
 
-impl<'s> WstrRefCommon for &'s str {
+impl<'s> WstrRefExt for &'s str {
     type Chars = Chars<'s>;
 
     /// Must be used only for the-{}-unbracketed $varname expansion variable name termination detection
@@ -42,13 +42,13 @@ impl<'s> WstrRefCommon for &'s str {
     }
 }
 
-impl CharsCommon for Chars<'_> {
+impl CharsExt for Chars<'_> {
     fn wstr_len(&self) -> usize {
         self.as_str().len()
     }
 }
 
-impl OStringCommon for String {
+impl OStringExt for String {
     fn push_str(&mut self, x: &str) { self.push_str(x) }
     fn push_wstr(&mut self, x: &str) { self.push_str(x) }
     fn push_xstr(&mut self, x: &str) { self.push_str(x) }

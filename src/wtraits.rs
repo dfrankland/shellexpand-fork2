@@ -18,7 +18,7 @@ pub(crate) type Xstr = super::Xstr;
 /// Working, possibly-owned, form of the input
 ///
 /// Usually converted from `AsRef<`[`Xstr`]`>`,
-/// using [`.into_winput()`](AsRefXstrCommon::into_winput).
+/// using [`.into_winput()`](AsRefXstrExt::into_winput).
 ///
 /// For strings, this is simply `&'s str`; 
 ///
@@ -72,7 +72,7 @@ pub(crate) type XString = <Xstr as ToOwned>::Owned;
 /// are not needed for the code to compile,
 /// since we don't have significant amounts of generic code.
 /// But they serve as compiler-checked documentation.
-pub(crate) trait XstrCommon: AsRefXstrCommon where str: AsRef<Self>, PathBuf: PathBufExt {
+pub(crate) trait XstrRequirements: AsRefXstrExt where str: AsRef<Self>, PathBuf: PathBufExt {
 }
 
 /// Methods on `AsRef<`[`Xstr`]`>`
@@ -82,7 +82,7 @@ pub(crate) trait XstrCommon: AsRefXstrCommon where str: AsRef<Self>, PathBuf: Pa
 /// or, to be able to return it unmodified.
 ///
 /// This is implemented (only) for `S: AsRef<Xstr>`.
-pub(crate) trait AsRefXstrCommon {
+pub(crate) trait AsRefXstrExt {
     /// Convert an input string into our working form
     fn into_winput(&self) -> WInput;
 
@@ -111,9 +111,9 @@ pub(crate) trait PathBufExt {
 /// provided they are implemented for both `str` and `RawOsString`,
 /// with suitable semantics.
 ///
-/// The bound declares that `&str` or `&RawOsStr` implements `WstrRefCommon`
-/// so that [`.chars_approx()`](WstrRefCommon::chars_approx) is available.
-pub(crate) trait WstrCommon: where for <'s> &'s Self: WstrRefCommon {
+/// The bound declares that `&str` or `&RawOsStr` implements `WstrRefExt`
+/// so that [`.chars_approx()`](WstrRefExt::chars_approx) is available.
+pub(crate) trait WstrExt: where for <'s> &'s Self: WstrRefExt {
     /// Turn something which maybe derefs to a `Wstr` into a `Wstr`
     ///
     /// This allows us to use method call autoderef.
@@ -145,12 +145,12 @@ pub(crate) trait WstrCommon: where for <'s> &'s Self: WstrRefCommon {
 
 /// Method on the reference [`&Wstr`](Wstr)
 ///
-/// This can't be in the main [`WstrCommon`] trait because
+/// This can't be in the main [`WstrExt`] trait because
 /// the type `Chars` would have a lifetime -
 /// ie it would be a GAT, which is very new in Rust and we don't want to rely on.
-pub(crate) trait WstrRefCommon {
+pub(crate) trait WstrRefExt {
     /// Iterator over characters
-    type Chars: Iterator<Item=char> + CharsCommon;
+    type Chars: Iterator<Item=char> + CharsExt;
 
     /// Iterate over, roughly, characters
     ///
@@ -166,13 +166,13 @@ pub(crate) trait WstrRefCommon {
     ///    wants to substitute, they come out properly in the right place,
     ///    and they are recognised as Unicode letters.
     ///
-    ///  * The return value from [`.wstr_len()`](CharsCommon::wstr_len)
+    ///  * The return value from [`.wstr_len()`](CharsExt::wstr_len)
     ///    can be used in slicing calculations.
     fn chars_approx(self) -> Self::Chars;
 }
 
-/// Methods on the characters iterator from [`Wstr.chars_approx()`](WstrRefCommon::chars_approx)
-pub(crate) trait CharsCommon {
+/// Methods on the characters iterator from [`Wstr.chars_approx()`](WstrRefExt::chars_approx)
+pub(crate) trait CharsExt {
     fn wstr_len(&self) -> usize;
 }
 
@@ -181,7 +181,7 @@ pub(crate) trait CharsCommon {
 /// `funcs` may also use inherent methods,
 /// provided they are implemented for both `String` and `RawOsString`,
 /// with suitable semantics.
-pub(crate) trait OStringCommon {
+pub(crate) trait OStringExt {
     /// Append a plain `str` (used for literal text)
     fn push_str(&mut self, x: &str);
 
