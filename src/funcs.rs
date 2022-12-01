@@ -240,7 +240,7 @@ fn home_dir() -> Option<XString> {
     //
     // In `shellexpand` 2.x, we use `Path::display()`, instead, which is lossy - so we would
     // use a wrong pathname.  That is definitely worse.
-    hd.hopefully_into_xstring()
+    hd.try_into_xstring()
 }
 
 /// Represents a variable lookup error.

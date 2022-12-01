@@ -83,5 +83,5 @@ impl OStringCommon for OsString {
 }
 
 impl PathBufExt for PathBuf {
-    fn hopefully_into_xstring(self) -> Option<PathBuf> { Some(self) }
+    fn try_into_xstring(self) -> Option<PathBuf> { Some(self) }
 }

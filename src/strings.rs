@@ -60,7 +60,7 @@ impl OStringCommon for String {
 }
 
 impl PathBufExt for PathBuf {
-    fn hopefully_into_xstring(self) -> Option<String> {
+    fn try_into_xstring(self) -> Option<String> {
         self.into_os_string().into_string().ok()
     }
 }

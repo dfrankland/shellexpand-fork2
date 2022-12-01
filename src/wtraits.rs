@@ -64,7 +64,7 @@ pub(crate) type XString = <Xstr as ToOwned>::Owned;
 ///
 /// The bound `PathBuf: `[`PathBufExt`]
 /// declares that
-/// `Pathbuf.`[`hopefully_into_xstring()`](PathBufExt::hopefully_into_xstring) is available -
+/// `Pathbuf.`[`try_into_xstring()`](PathBufExt::try_into_xstring) is available -
 /// ie, that you can try to obtain an `XString` from a `PathBuf`,
 /// which is relevant for home directories and tilde substitution.
 ///
@@ -102,7 +102,7 @@ pub(crate) trait PathBufExt {
     ///
     /// We might not be able to represent a non-Unicode path.
     /// In that case, this function returns `None`.
-    fn hopefully_into_xstring(self) -> Option<XString>;
+    fn try_into_xstring(self) -> Option<XString>;
 }
 
 /// Methods (and bounds) on `Wstr`
