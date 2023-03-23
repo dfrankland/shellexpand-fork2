@@ -20,3 +20,22 @@ cargo-test:
     - cargo test --workspace --verbose --no-default-features --features=base-0,path
     - cargo test --workspace --verbose --no-default-features --features=base-0,tilde
     - cargo test --workspace --verbose --no-default-features --features=full
+
+# Test our MSRV and Cargo.toml minimal versions:
+
+msrv-1.31:
+  stage: comprehensive
+  image: "rust:1.31.0"
+  script:
+    - mv Cargo.lock.minimal Cargo.lock
+    - rustc --version && cargo --version  # Print version info for debugging
+    - cargo +1.31.0 test --locked --no-default-features --features=full-msrv-1-31
+
+# Test our MSRV and Cargo.toml minimal versions
+msrv-1.51:
+  stage: comprehensive
+  image: "rust:1.51.0"
+  script:
+    - mv Cargo.lock.minimal Cargo.lock
+    - rustc --version && cargo --version  # Print version info for debugging
+    - cargo +1.51.0 test --locked --workspace --all-features
