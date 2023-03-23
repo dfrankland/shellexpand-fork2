@@ -59,12 +59,17 @@ Functional features:
 
 Metafeatures:
 
- * `full`: all non-experimental, non-hazardous functionality.
+ * `full`: all reasonable (non-experimental, non-hazardous) functionality.
+   (Currently equivalent to `full-msrv-1.51`.)
  * `base-0` (on by default): basic functionality.
    You must enable this feature.
+ * `full-msrv-1.51`: all reasonable functionality compatible with Rust 1.51.
+   (currently: `base-0`, `tilde`, `paths`).
+ * `full-msrv-1.31`: all reasonable functionality compatible with Rust 1.31.
+   (currently: `base-0`, `tilde`).
 
 At the time of writing there is no experimental or hazardous functionality;
-if we introduce any it will be feature gated and not enabled by default nor part of `full`.
+if we introduce any it will be feature gated and not enabled by default nor part of `full*`.
 Requiring `base-0` allows us to split existing functionality into a new optional feature,
 without a semver break.
 

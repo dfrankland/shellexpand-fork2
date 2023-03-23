@@ -18,7 +18,9 @@ os_str_bytes = { version = ">=5, <7", optional = true }
 
 [features]
 default = ["base-0", "tilde"]
-full = ["default", "path"]
+full = ["full-msrv-1-51"]
+full-msrv-1-51 = ["full-msrv-1-31", "path"]
+full-msrv-1-31 = ["base-0", "tilde"]
 
 base-0 = []
 path = ["bstr", "os_str_bytes" ]
