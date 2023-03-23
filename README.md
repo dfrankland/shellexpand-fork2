@@ -55,7 +55,7 @@ and examples.
 Functional features:
 
  * `tilde` (on by default): support for tilde expansion (home directory).
- * `path` (in `full`): support for operations on `Path`s.
+ * `path` (in `full`): support for operations on `Path`s.  (MSRV: 1.51)
 
 Metafeatures:
 
