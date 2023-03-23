@@ -14,16 +14,26 @@ cargo-test:
   stage: test
   script:
     - rustc --version && cargo --version  # Print version info for debugging
-    - cargo test --workspace --verbose --all-features
+    - cp Cargo.lock.example Cargo.lock
+    - cargo test --locked --workspace --verbose --all-features
+
+latest:
+  stage: comprehensive
+  script:
+    - rustc --version && cargo --version  # Print version info for debugging
+    - cp Cargo.lock.example Cargo.lock
+    - cargo update
+    - cargo test --locked --workspace --verbose --all-features
 
 feature-matrix:
   stage: comprehensive
   script:
-    - cargo test --workspace --verbose
-    - cargo test --workspace --verbose --no-default-features --features=base-0
-    - cargo test --workspace --verbose --no-default-features --features=base-0,path
-    - cargo test --workspace --verbose --no-default-features --features=base-0,tilde
-    - cargo test --workspace --verbose --no-default-features --features=full
+    - cp Cargo.lock.example Cargo.lock
+    - cargo test --locked --workspace --verbose
+    - cargo test --locked --workspace --verbose --no-default-features --features=base-0
+    - cargo test --locked --workspace --verbose --no-default-features --features=base-0,path
+    - cargo test --locked --workspace --verbose --no-default-features --features=base-0,tilde
+    - cargo test --locked --workspace --verbose --no-default-features --features=full
 
 # Test our MSRV and Cargo.toml minimal versions:
 
