@@ -15,6 +15,10 @@ cargo-test:
   script:
     - rustc --version && cargo --version  # Print version info for debugging
     - cargo test --workspace --verbose --all-features
+
+feature-matrix:
+  stage: comprehensive
+  script:
     - cargo test --workspace --verbose
     - cargo test --workspace --verbose --no-default-features --features=base-0
     - cargo test --workspace --verbose --no-default-features --features=base-0,path
