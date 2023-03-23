@@ -29,6 +29,13 @@ impl WstrExt for str {
     fn as_str(&self) -> Option<&str> { Some(self) }
     fn len(&self) -> usize { str::len(self) }
     fn to_ostring(&self) -> String { self.to_owned() }
+    fn strip_prefix(&self, c: char) -> Option<&Self> {
+        if self.starts_with(c) {
+            Some(&self[1..])
+        } else {
+            None
+        }
+    }
 }
 
 impl<'s> WstrRefExt for &'s str {
