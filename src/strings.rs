@@ -4,7 +4,7 @@ use std::str::Chars;
 
 #[path="wtraits.rs"]
 pub mod wtraits;
-use wtraits::*;
+use self::wtraits::*;
 
 #[path="funcs.rs"]
 pub mod funcs;
