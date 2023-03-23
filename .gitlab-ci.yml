@@ -5,8 +5,13 @@
 # https://hub.docker.com/r/library/rust/tags/
 image: "rust:latest"
 
+stages:
+  - test
+  - comprehensive
+
 # Use cargo to test the project
-test:cargo:
+cargo-test:
+  stage: test
   script:
     - rustc --version && cargo --version  # Print version info for debugging
     - cargo test --workspace --verbose --all-features
