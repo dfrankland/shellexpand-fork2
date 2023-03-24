@@ -77,6 +77,21 @@ increasing the MSRV for `full` will be minor version bump.
 
 ## Changelog
 
+### UNRELEASED
+
+Added:
+
+* cargo features `full-msrv-1.31` and `full-msrv-1.51`
+
+Fixed:
+
+* Explicitly declared MSRV 1.51 for `paths` feature.
+* Fixed build (without `paths` feature) with MSRV (1.31)
+
+Improved:
+
+* MSRV tested.
+
 ### Version 3.0.0 - 2022-12-01
 
 Breaking changes:
