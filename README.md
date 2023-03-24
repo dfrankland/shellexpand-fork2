@@ -72,6 +72,8 @@ At the time of writing there is no experimental or hazardous functionality;
 if we introduce any it will be feature gated and not enabled by default nor part of `full*`.
 Requiring `base-0` allows us to split existing functionality into a new optional feature,
 without a semver break.
+We will try to avoid MSRV increases for existing functionality;
+increasing the MSRV for `full` will be minor version bump.
 
 ## Changelog
 
