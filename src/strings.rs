@@ -31,7 +31,7 @@ impl WstrExt for str {
     fn to_ostring(&self) -> String { self.to_owned() }
     fn strip_prefix(&self, c: char) -> Option<&Self> {
         if self.starts_with(c) {
-            Some(&self[1..])
+            Some(&self[c.len_utf8()..])
         } else {
             None
         }

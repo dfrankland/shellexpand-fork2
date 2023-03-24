@@ -77,7 +77,7 @@ increasing the MSRV for `full` will be minor version bump.
 
 ## Changelog
 
-### UNRELEASED
+### Version 3.1.0 - 2023-03-24
 
 Added:
 
@@ -91,6 +91,8 @@ Fixed:
 Improved:
 
 * MSRV tested.
+* Update to `dirs` 5.  (Allow use of dirs 4 too, since it's fine.)
+* Update `Cargo.lock.exaple`
 
 ### Version 3.0.0 - 2022-12-01
 
