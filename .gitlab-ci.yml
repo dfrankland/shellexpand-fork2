@@ -17,7 +17,7 @@ cargo-test:
     - cp Cargo.lock.example Cargo.lock
     - cargo test --locked --workspace --verbose --all-features
 
-latest:
+latest-deps:
   stage: comprehensive
   script:
     - rustc --version && cargo --version  # Print version info for debugging
