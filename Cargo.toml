@@ -11,7 +11,7 @@ readme = "README.md"
 keywords = ["strings", "shell", "variables"]
 
 [dependencies]
-dirs = { version = ">=4, <6", optional = true }
+dirs = { version = ">=4, <7", optional = true }
 
 bstr = { version = "1.0.0-pre.2", optional = true }
 os_str_bytes = { version = ">=5, <7", optional = true }
