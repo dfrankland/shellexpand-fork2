@@ -11,6 +11,9 @@ readme = "README.md"
 keywords = ["strings", "shell", "variables"]
 rust-version = "1.31"
 
+[package.metadata.docs.rs]
+features = ["full"]
+
 [dependencies]
 dirs = { version = ">=4, <7", optional = true }
 
