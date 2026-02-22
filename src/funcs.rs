@@ -391,7 +391,7 @@ where
                 s.find('$').unwrap_or(s.len())
             }
             let mut lookup = |var_name: &Wstr| {
-                let var_name = match var_name.as_str() {
+                let var_name = match WstrExt::as_str(var_name) {
                     Some(var_name) => var_name,
                     // No non-UTF-8 variables can exist
                     None => return Ok(None),
